@@ -164,6 +164,10 @@ main section { scroll-margin-top: 80px; }
 .sponsor-group--large .sponsor-logo-placeholder { min-width: 300px; min-height: 120px; }
 .sponsor-group--medium .sponsor-logo-placeholder { min-width: 220px; min-height: 92px; }
 .sponsor-group--small .sponsor-logo-placeholder { min-width: 170px; min-height: 74px; }
+.sponsor-logo { display: grid; place-items: center; padding: 14px 26px; border: 1px solid var(--line); background: #fff; border-radius: 10px; }
+.sponsor-logo img { display: block; width: auto; height: 84px; max-width: 100%; }
+.sponsor-group--large .sponsor-logo img { height: 110px; }
+.sponsor-group--small .sponsor-logo img { height: 76px; }
 .cfp-highlight { padding: 56px 0; background: #f5f6f7; }
 .cfp-highlight__card { display: flex; align-items: center; justify-content: space-between; gap: 48px; padding: 40px 44px; background: #fff; border: 1px solid #e1e3e6; border-left: 4px solid var(--edition-accent); border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.05); }
 .cfp-highlight__content { max-width: 760px; }
