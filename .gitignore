@@ -4,6 +4,7 @@ node_modules/
 # Astro generated files
 .astro/
 dist/
+dist-sbc/
 
 # Environment variables
 .env

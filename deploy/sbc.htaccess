@@ -1,0 +1,7 @@
+# BRACIS 2027: static site built with Astro (npm run build:sbc).
+# WordPress was removed from this folder on 2026-12-10.
+Options -Indexes
+DirectoryIndex index.html
+
+# Leftover WordPress paths (files the site group could not delete) are not served.
+RedirectMatch 404 ^/2027/(wp-(admin|content|includes)(/|$)|wp-[a-z-]+\.php|xmlrpc\.php|wordfence-waf\.php)
