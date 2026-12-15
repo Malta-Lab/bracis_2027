@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { withBase } from '../utils/paths';
-const { title = 'BRACIS — Brazilian Conference on Intelligent Systems', description = 'Brazilian Conference on Intelligent Systems', edition = '2027', current = false } = Astro.props;
+const { title = 'BRACIS — Brazilian Conference on Intelligent Systems', description = 'Brazilian Conference on Intelligent Systems', edition = '2027', current = false, lang = 'en', noindex = false } = Astro.props;
 const editions = [
   { year: '2027', href: '/2027/', external: false },
   { year: '2026', href: '/2026/', external: false },
@@ -11,11 +11,12 @@ const editions = [
 ];
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />

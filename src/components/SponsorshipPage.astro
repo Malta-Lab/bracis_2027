@@ -1,0 +1,606 @@
+---
+/* SPONSORSHIP PAGE — rendered by /2027/patrocinio/ (pt) and /2027/sponsorship/ (en).
+   Content and numbers live in src/data/sponsorship-2027.ts. The page is unlisted (no menu entry),
+   noindex and left out of the sitemap (astro.config.mjs). */
+import GlobalLayout from '../layouts/GlobalLayout.astro';
+import { withBase } from '../utils/paths';
+import { edition2027 as edition } from '../data/edition-2027';
+import {
+  type Lang, routes, contacts, attendance, bracisSubmissions, industry, audience, events, venue, plan, venueVideo, sponsors, sponsorHistory, pastAgencies, copy,
+} from '../data/sponsorship-2027';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const other: Lang = lang === 'pt' ? 'en' : 'pt';
+const nf = new Intl.NumberFormat(lang === 'pt' ? 'pt-BR' : 'en-US');
+const n = (value: number) => nf.format(value);
+const pct = (value: number) => `${nf.format(value)}%`;
+const m = (value: number) => new Intl.NumberFormat(lang === 'pt' ? 'pt-BR' : 'en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value);
+const size = (w: number, h: number) => `${m(w)} × ${m(h)} m`;
+const mailto = `mailto:${contacts.flatMap((c) => (c.email ? [c.email] : [])).join(',')}?subject=${encodeURIComponent(t.contact.subject)}`;
+
+const maxAttendance = Math.max(...attendance.map((row) => row.value));
+const maxSubmissions = Math.max(...bracisSubmissions.map((row) => row.submissions));
+const maxIndustryYear = Math.max(...industry.byYear.map((row) => row.papers));
+const maxIndustryTop = Math.max(...industry.top.map((row) => row.papers));
+const maxAge = Math.max(...audience.age.map((row) => row.share));
+const maxState = Math.max(...audience.states.map(([, value]) => value));
+const stateTotal = audience.states.reduce((sum, [, value]) => sum + value, 0);
+const stateShare = (value: number) => `${m((value / stateTotal) * 100)}%`;
+const logo = (slug: string) => withBase(`/assets/2027/sponsors/${sponsors[slug].file}`);
+const sponsorYears = [...sponsorHistory].map((row) => row.year).sort((a, b) => a - b);
+const presence = Object.keys(sponsors).map((slug) => {
+  const cells = sponsorYears.map((year) => {
+    const row = sponsorHistory.find((item) => item.year === year)!;
+    return { year, bracis: row.bracis.includes(slug), sbbd: row.sbbd.includes(slug) };
+  });
+  return { slug, cells, count: cells.filter((cell) => cell.bracis || cell.sbbd).length };
+});
+const returning = presence.filter((row) => row.count > 1).sort((a, b) => b.count - a.count || sponsors[a.slug].name.localeCompare(sponsors[b.slug].name));
+const cellLabel = (cell: { bracis: boolean; sbbd: boolean }) => (cell.bracis && cell.sbbd ? t.past.both : cell.bracis ? 'BRACIS' : cell.sbbd ? 'SBBD' : '');
+const half = Math.ceil(audience.states.length / 2);
+const stateColumns = [audience.states.slice(0, half), audience.states.slice(half)];
+/* A segment prints its share only when it is wide enough to hold the text. */
+const fits = (share: number) => share >= 12;
+---
+<GlobalLayout title={`${t.title} — BRACIS + SBBD ${edition.year}`} description={t.description} edition={edition.year} lang={lang === 'pt' ? 'pt-BR' : 'en'} noindex>
+  <main id="content" class="sp" style={`--edition-accent:${edition.accentColor};`}>
+    <header class="sp-hero" style={`--edition-gradient-start:${edition.heroGradientStart};--edition-gradient-end:${edition.heroGradientEnd};`}>
+      <div class="container sp-hero__inner">
+        <div class="sp-hero__top">
+          <p class="sp-hero__kicker">{t.kicker}</p>
+          <a class="sp-lang" href={withBase(routes[other])} lang={other === 'pt' ? 'pt-BR' : 'en'} hreflang={other === 'pt' ? 'pt-BR' : 'en'}>{t.otherLang}</a>
+        </div>
+        <h1>{t.heroTitle}</h1>
+        <p class="sp-hero__lead">{t.heroLead}</p>
+        <p class="sp-hero__meta"><span>{t.heroDate}</span><span>{t.heroVenue}</span></p>
+        <a class="btn sp-hero__cta" href="#contact-sponsors">{t.heroCta} →</a>
+      </div>
+    </header>
+
+    <section class="sp-tiles" aria-label={t.kicker}>
+      <div class="container sp-tiles__grid">
+        {t.tiles.map((tile) => <div class="sp-tile"><strong>{tile.value}</strong><span>{tile.label}</span></div>)}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__heading"><p class="section-kicker">{t.why.kicker}</p><h2>{t.why.title}</h2></div>
+        <div class="grid grid--3">
+          {t.why.cards.map((card) => <article class="card card--accent"><h3>{card.title}</h3><p>{card.text}</p></article>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__heading section__heading--wide"><p class="section-kicker">{t.attendance.kicker}</p><h2>{t.attendance.title}</h2><p>{t.attendance.lead}</p></div>
+        <figure class="viz">
+          <figcaption>{t.attendance.chartTitle}</figcaption>
+          <div class="bars bars--wide">
+            {attendance.map((row) => (
+              <div class="bars__row" tabindex="0" data-tip={`${row.year} · ${row.label[lang]}: ${n(row.value)} (${row.detail[lang]})`}>
+                <div class="bars__label"><strong>{row.year}</strong><span>{row.label[lang]}</span><small>{row.detail[lang]}</small></div>
+                <div class="bars__track">
+                  <span class:list={['bars__bar', { 'bars__bar--projected': row.projected }]} style={`--w:${row.value / maxAttendance}`}></span>
+                  <span class="bars__value">{n(row.value)}{row.projected && <em>{t.attendance.projected}</em>}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <details class="viz__table"><summary>{t.table}</summary>
+            <table><tbody>{attendance.map((row) => <tr><th scope="row">{row.year}</th><td>{row.label[lang]} ({row.detail[lang]})</td><td class="num">{n(row.value)}</td></tr>)}</tbody></table>
+          </details>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__heading section__heading--wide"><p class="section-kicker">{t.audience.kicker}</p><h2>{t.audience.title}</h2><p>{t.audience.lead}</p></div>
+        <div class="sp-audience">
+          <figure class="viz">
+            <figcaption>{t.audience.category}</figcaption>
+            <div class="seg" role="img" aria-label={audience.category.map((row) => `${row.label[lang]}: ${pct(row.share)}`).join('; ')}>
+              {audience.category.map((row, i) => <span class={`seg__part seg__part--${i + 1}`} style={`flex-grow:${row.share}`} tabindex="0" data-tip={`${row.label[lang]}: ${pct(row.share)}`}>{fits(row.share) && pct(row.share)}</span>)}
+            </div>
+            <ul class="legend">{audience.category.map((row, i) => <li><i class={`legend__key legend__key--${i + 1}`}></i>{row.label[lang]}</li>)}</ul>
+          </figure>
+
+          <figure class="viz">
+            <figcaption>{t.audience.gender}</figcaption>
+            <div class="seg" role="img" aria-label={audience.gender.map((row) => `${row.label[lang]}: ${pct(row.share)}`).join('; ')}>
+              {audience.gender.map((row, i) => <span class={`seg__part seg__part--${i + 1}`} style={`flex-grow:${row.share}`} tabindex="0" data-tip={`${row.label[lang]}: ${pct(row.share)}`}>{fits(row.share) && pct(row.share)}</span>)}
+            </div>
+            <ul class="legend">{audience.gender.map((row, i) => <li><i class={`legend__key legend__key--${i + 1}`}></i>{row.label[lang]}{!fits(row.share) && <span>{pct(row.share)}</span>}</li>)}</ul>
+          </figure>
+
+          <figure class="viz">
+            <figcaption>{t.audience.age}</figcaption>
+            <div class="bars">
+              {audience.age.map((row) => (
+                <div class="bars__row" tabindex="0" data-tip={`${row.label}: ${pct(row.share)}`}>
+                  <div class="bars__label"><span>{row.label}</span></div>
+                  <div class="bars__track"><span class="bars__bar" style={`--w:${row.share / maxAge}`}></span><span class="bars__value">{pct(row.share)}</span></div>
+                </div>
+              ))}
+            </div>
+            <p class="viz__note">{t.audience.ageNote}</p>
+          </figure>
+
+          <figure class="viz viz--span">
+            <figcaption>{t.audience.states}</figcaption>
+            <div class="sp-states">
+              {stateColumns.map((column) => (
+                <div class="bars bars--compact">
+                  {column.map(([uf, value]) => (
+                    <div class="bars__row" tabindex="0" data-tip={`${uf}: ${stateShare(value)}`}>
+                      <div class="bars__label"><span>{uf}</span></div>
+                      <div class="bars__track"><span class="bars__bar" style={`--w:${value / maxState}`}></span><span class="bars__value">{stateShare(value)}</span></div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+            <p class="viz__note">{t.audience.statesNote}</p>
+          </figure>
+        </div>
+        <p class="sp-aside">{t.audience.sbbd}</p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__heading section__heading--wide"><p class="section-kicker">{t.science.kicker}</p><h2>{t.science.title}</h2><p>{t.science.lead}</p></div>
+        <figure class="viz">
+          <figcaption>{t.science.chartTitle}</figcaption>
+          <div class="bars bars--wide">
+            {bracisSubmissions.map((row) => (
+              <div class="bars__row" tabindex="0" data-tip={`${row.year} · ${row.city}: ${n(row.submissions)} ${t.science.submissions}, ${n(row.accepted)} ${t.science.accepted}`}>
+                <div class="bars__label"><strong>{row.year}</strong><span>{row.city}</span></div>
+                <div class="bars__track"><span class="bars__bar" style={`--w:${row.submissions / maxSubmissions}`}></span><span class="bars__value">{n(row.submissions)}</span></div>
+              </div>
+            ))}
+          </div>
+          <details class="viz__table"><summary>{t.table}</summary>
+            <table><thead><tr><th></th><th></th><th class="num">{t.science.submissions}</th><th class="num">{t.science.accepted}</th></tr></thead>
+              <tbody>{bracisSubmissions.map((row) => <tr><th scope="row">{row.year}</th><td>{row.city}</td><td class="num">{n(row.submissions)}</td><td class="num">{n(row.accepted)}</td></tr>)}</tbody></table>
+          </details>
+        </figure>
+
+        <h3 class="sp-subtitle">{t.science.eventsTitle}</h3>
+        <div class="sp-events">
+          {events.map((event) => (
+            <article class="card sp-event">
+              <p class="card__eyebrow">{event.acronym}</p>
+              <h3>{event.name[lang]}</h3>
+              <p>{event.about[lang]}</p>
+              {event.submissions && (
+                <dl class="sp-event__stats" title={t.science.numbersOf}>
+                  <div><dt>{t.science.submissions}</dt><dd>{n(event.submissions)}</dd></div>
+                  {event.accepted && <div><dt>{t.science.accepted}</dt><dd>{n(event.accepted)}</dd></div>}
+                  {event.note && <div><dt>2026</dt><dd class="sp-event__note">{event.note[lang]}</dd></div>}
+                </dl>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__heading section__heading--wide"><p class="section-kicker">{t.industry.kicker}</p><h2>{t.industry.title}</h2><p>{t.industry.lead}</p></div>
+        <div class="sp-venue-stats sp-past-stats">
+          <div class="sp-tile sp-tile--plain"><strong>{industry.organizations}</strong><span>{t.industry.statOrgs}</span></div>
+          <div class="sp-tile sp-tile--plain"><strong>{industry.papers}</strong><span>{t.industry.statPapers}</span></div>
+          <div class="sp-tile sp-tile--plain"><strong>{industry.byYear[industry.byYear.length - 1].papers}</strong><span>{t.industry.statLast}</span></div>
+        </div>
+        <div class="sp-industry">
+          <figure class="viz">
+            <figcaption>{t.industry.byYear}</figcaption>
+            <div class="bars">
+              {industry.byYear.map((row) => (
+                <div class="bars__row" tabindex="0" data-tip={`${row.year}: ${n(row.papers)} ${t.industry.papers}`}>
+                  <div class="bars__label"><strong>{row.year}</strong></div>
+                  <div class="bars__track"><span class="bars__bar" style={`--w:${row.papers / maxIndustryYear}`}></span><span class="bars__value">{n(row.papers)}</span></div>
+                </div>
+              ))}
+            </div>
+            <details class="viz__table"><summary>{t.table}</summary>
+              <table><thead><tr><th>{t.industry.year}</th><th class="num">{t.industry.papers}</th></tr></thead>
+                <tbody>{industry.byYear.map((row) => <tr><th scope="row">{row.year}</th><td class="num">{n(row.papers)}</td></tr>)}</tbody></table>
+            </details>
+          </figure>
+          <figure class="viz">
+            <figcaption>{t.industry.top}</figcaption>
+            <div class="bars bars--rank">
+              {industry.top.map((row) => (
+                <div class="bars__row" tabindex="0" data-tip={`${row.name} · ${t.industry[row.kind]}: ${n(row.papers)} ${t.industry.papers}`}>
+                  <div class="bars__label">{row.name}</div>
+                  <div class="bars__track"><span class={`bars__bar bars__bar--${row.kind}`} style={`--w:${row.papers / maxIndustryTop}`}></span><span class="bars__value">{n(row.papers)}</span></div>
+                </div>
+              ))}
+            </div>
+            <ul class="legend legend--inline"><li><i class="legend__key legend__key--1"></i>{t.industry.company}</li><li><i class="legend__key legend__key--3"></i>{t.industry.institute}</li><li><i class="legend__key legend__key--2"></i>{t.industry.hospital}</li></ul>
+            <details class="viz__table"><summary>{t.table}</summary>
+              <table><thead><tr><th>{t.industry.org}</th><th>{t.industry.kind}</th><th class="num">{t.industry.papers}</th></tr></thead>
+                <tbody>{industry.top.map((row) => <tr><th scope="row">{row.name}</th><td>{t.industry[row.kind]}</td><td class="num">{n(row.papers)}</td></tr>)}</tbody></table>
+            </details>
+          </figure>
+        </div>
+        <h3 class="sp-subtitle sp-subtitle--small">{t.industry.also}</h3>
+        <ul class="topic-list sp-names">{industry.also.map((name) => <li class="topic">{name}</li>)}</ul>
+        <details class="sp-full">
+          <summary>{t.industry.full} ({industry.organizations})</summary>
+          {([['companies', industry.companies], ['institutes', industry.institutes], ['hospitals', industry.hospitals]] as const).map(([key, list]) => (
+            <div class="sp-full__group">
+              <h4>{t.industry[key]} ({list.length})</h4>
+              <ul class="sp-full__list">{list.map(([name]) => <li>{name}</li>)}</ul>
+            </div>
+          ))}
+        </details>
+        <p class="viz__note">{t.industry.note}</p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__heading section__heading--wide"><p class="section-kicker">{t.tradition.kicker}</p><h2>{t.tradition.title}</h2></div>
+        <div class="grid grid--2">
+          <article class="card"><h3>{t.tradition.bracis.title}</h3><p>{t.tradition.bracis.text}</p></article>
+          <article class="card"><h3>{t.tradition.sbbd.title}</h3><p>{t.tradition.sbbd.text}</p></article>
+        </div>
+        <p class="sp-aside">{t.tradition.together}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__heading section__heading--wide"><p class="section-kicker">{t.venue.kicker}</p><h2>{t.venue.title}</h2><p>{t.venue.lead}</p></div>
+        <div class="sp-venue-stats">
+          {venue.map((item) => <div class="sp-tile sp-tile--plain"><strong>{item.value[lang]}</strong><span>{item.label[lang]}</span></div>)}
+        </div>
+        <div class="sp-venue">
+          <figure class="viz sp-plan">
+            <figcaption>{t.venue.planTitle}</figcaption>
+            <div class="plan" role="img" aria-label={t.venue.planAlt} style={`grid-template-columns:${plan.booths.w}fr ${plan.corridor.w}fr ${plan.small.w}fr;grid-template-rows:${plan.small.h}fr ${plan.main.h}fr;aspect-ratio:${plan.booths.w + plan.corridor.w + plan.small.w} / ${plan.small.h + plan.main.h};`}>
+              <div class="plan__area plan__area--booths" tabindex="0" data-tip={`${t.venue.booths}: ${size(plan.booths.w, plan.booths.h)}, ${t.venue.over} ${n(plan.booths.area)} m² (${t.venue.modular}) · ${t.venue.namingTip}`}>
+                <strong>{t.venue.booths}</strong>
+                <span>{size(plan.booths.w, plan.booths.h)}</span>
+                <span>{t.venue.over} {n(plan.booths.area)} m²</span>
+                <p class="plan__tags"><em>{t.venue.modular}</em><b class="plan__naming">{t.venue.naming}</b></p>
+              </div>
+              <div class="plan__area plan__area--corridor" tabindex="0" data-tip={`${t.venue.corridor}: ${size(plan.corridor.w, plan.corridor.h)}, ${n(plan.corridor.area)} m²`}>
+                <span>{t.venue.corridor} · {size(plan.corridor.w, plan.corridor.h)}</span>
+              </div>
+              <div class="plan__area plan__area--small" tabindex="0" data-tip={`${t.venue.auditorium}, ${n(plan.small.seats)} ${t.venue.seats}: ${size(plan.small.w, plan.small.h)}, ${t.venue.over} ${n(plan.small.area)} m² · ${t.venue.namingTip}`}>
+                <strong>{t.venue.auditorium} · {n(plan.small.seats)} {t.venue.seats}</strong>
+                <span>{size(plan.small.w, plan.small.h)} · {t.venue.over} {n(plan.small.area)} m²</span>
+                <p class="plan__tags"><b class="plan__naming">{t.venue.naming}</b></p>
+              </div>
+              <div class="plan__area plan__area--main" tabindex="0" data-tip={`${t.venue.auditorium}, ${n(plan.main.seats)} ${t.venue.seats}: ${size(plan.main.w, plan.main.h)} · ${t.venue.namingTip}`}>
+                <strong>{t.venue.auditorium} · {n(plan.main.seats)} {t.venue.seats}</strong>
+                <span>{size(plan.main.w, plan.main.h)}</span>
+                <p class="plan__tags"><b class="plan__naming">{t.venue.naming}</b></p>
+              </div>
+            </div>
+            <p class="viz__note">{t.venue.planNote}</p>
+
+            <h4 class="plan__subtitle">{t.venue.roomsTitle}</h4>
+            <ul class="rooms" aria-label={t.venue.roomsTitle}>
+              {plan.rooms.map((seats, i) => <li class:list={['rooms__room', { 'rooms__room--small': seats < 80 }]} tabindex="0" data-tip={`${t.venue.room} ${i + 1}: ${seats} ${t.venue.seats}`}><strong>{seats}</strong><span>{t.venue.seats}</span></li>)}
+            </ul>
+            <p class="viz__note">{t.venue.roomsNote}</p>
+          </figure>
+          <div class="sp-photos">
+            <figure class="sp-video">
+              <video src={venueVideo.src} poster={withBase(venueVideo.poster)} aria-label={t.venue.videoCaption} controls muted playsinline preload="none"></video>
+              <figcaption>{t.venue.videoCaption} <a class="text-link text-link--inline" href={venueVideo.src} target="_blank" rel="noopener">{t.venue.videoLink} ↗</a></figcaption>
+            </figure>
+            <img src={withBase('/assets/2027/city-2-pucrs-campus-aerial.jpg')} alt={t.venue.photoAlt} loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__heading section__heading--wide"><p class="section-kicker">{t.past.kicker}</p><h2>{t.past.title}</h2><p>{t.past.lead}</p></div>
+        <div class="sp-venue-stats sp-past-stats">
+          <div class="sp-tile sp-tile--plain"><strong>{Object.keys(sponsors).length}</strong><span>{t.past.statOrgs}</span></div>
+          <div class="sp-tile sp-tile--plain"><strong>{sponsorYears.length}</strong><span>{t.past.statYears}</span></div>
+          <div class="sp-tile sp-tile--plain"><strong>{returning.length}</strong><span>{t.past.statBack}</span></div>
+        </div>
+
+        <figure class="viz">
+          <figcaption>{t.past.returning}</figcaption>
+          <div class="grid-scroll">
+            <table class="presence">
+              <thead><tr><th scope="col">{t.past.org}</th>{sponsorYears.map((year) => <th scope="col">{String(year).slice(2)}<span class="sr-only"> ({year})</span></th>)}</tr></thead>
+              <tbody>
+                {returning.map((row) => (
+                  <tr>
+                    <th scope="row"><span class={`logo logo--row${sponsors[row.slug].dark ? ' logo--dark' : ''}`} tabindex="0" data-tip={`${sponsors[row.slug].name} · ${row.cells.filter((cell) => cell.bracis || cell.sbbd).map((cell) => cell.year).join(', ')}`}><img src={logo(row.slug)} alt={sponsors[row.slug].name} loading="lazy" decoding="async" /></span></th>
+                    {row.cells.map((cell) => (
+                      <td>{(cell.bracis || cell.sbbd) && (
+                        <span class="presence__cell" tabindex="0" data-tip={`${sponsors[row.slug].name} · ${cell.year}: ${cellLabel(cell)}`}>
+                          {cell.bracis && <i class="mark mark--bracis"></i>}{cell.sbbd && <i class="mark mark--sbbd"></i>}
+                          <span class="sr-only">{cellLabel(cell)}</span>
+                        </span>
+                      )}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <ul class="legend legend--inline"><li><i class="mark mark--bracis"></i>BRACIS</li><li><i class="mark mark--sbbd"></i>SBBD</li></ul>
+          <p class="viz__note">{t.past.returningLead}</p>
+        </figure>
+
+        <h3 class="sp-subtitle">{t.past.byYear}</h3>
+        <div class="years">
+          <div class="years__head" aria-hidden="true"><span></span><span><i class="mark mark--bracis"></i>BRACIS</span><span><i class="mark mark--sbbd"></i>SBBD</span></div>
+          {sponsorHistory.map((row) => (
+            <section class="years__row">
+              <h4>{row.year}</h4>
+              {(['bracis', 'sbbd'] as const).map((key) => (
+                <div class={`years__lane years__lane--${key}${row[key].length ? '' : ' years__lane--empty'}`}>
+                  {row[key].length > 0 && <span class="years__label"><i class={`mark mark--${key}`}></i>{key.toUpperCase()}</span>}
+                  <ul class="logos">
+                    {row[key].map((slug) => <li class={`logo${sponsors[slug].dark ? ' logo--dark' : ''}`} tabindex="0" data-tip={`${sponsors[slug].name} · ${key.toUpperCase()} ${row.year}`}><img src={logo(slug)} alt={sponsors[slug].name} loading="lazy" decoding="async" /></li>)}
+                  </ul>
+                </div>
+              ))}
+            </section>
+          ))}
+        </div>
+        <h3 class="sp-subtitle sp-subtitle--small">{t.past.agencies}</h3>
+        <ul class="topic-list sp-names">{pastAgencies.map((name) => <li class="topic">{name}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="section sp-contact" id="contact-sponsors">
+      <div class="container sp-contact__grid">
+        <div>
+          <p class="section-kicker">{t.contact.kicker}</p>
+          <h2>{t.contact.title}</h2>
+          <p class="lead">{t.contact.lead}</p>
+          <a class="btn btn--primary sp-contact__cta" href={mailto}>{t.contact.cta} →</a>
+        </div>
+        <div class="sp-contact__people">
+          <h3>{t.contact.organizers}</h3>
+          <ul>
+            {contacts.map((person) => <li><strong>{person.name}</strong><span>{person.institution} · {person.role[lang]}, {person.event} 2027</span></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="sp-tip" role="status" hidden></div>
+  </main>
+
+  <script is:inline>
+    // Hover / focus tooltip for chart marks: any element carrying data-tip.
+    (() => {
+      const tip = document.querySelector('.sp-tip');
+      if (!tip) return;
+      const place = (x, y) => {
+        const width = tip.offsetWidth;
+        tip.style.left = `${Math.max(8, Math.min(x - width / 2, window.innerWidth - width - 8))}px`;
+        tip.style.top = `${Math.max(8, y - tip.offsetHeight - 12)}px`;
+      };
+      const show = (el) => { tip.textContent = el.dataset.tip; tip.hidden = false; };
+      const hide = () => { tip.hidden = true; };
+      document.querySelectorAll('[data-tip]').forEach((el) => {
+        el.addEventListener('pointerenter', (event) => { show(el); place(event.clientX, event.clientY); });
+        el.addEventListener('pointermove', (event) => place(event.clientX, event.clientY));
+        el.addEventListener('pointerleave', hide);
+        el.addEventListener('focus', () => { show(el); const box = el.getBoundingClientRect(); place(box.left + box.width / 2, box.top); });
+        el.addEventListener('blur', hide);
+      });
+    })();
+  </script>
+</GlobalLayout>
+
+<style>
+  /* Chart roles. Categorical slots validated with the dataviz palette validator (light surface). */
+  .sp {
+    --series-1: #0b8fa6;
+    --series-2: #f25c45;
+    --series-3: #5b4bd6;
+    --series-1-soft: #a9dbe4;
+    --grid: #e6e7ea;
+  }
+
+  .sp-hero { position: relative; color: #fff; background: linear-gradient(110deg, #c8382a 0%, #0b7f96 100%); }
+  .sp-hero__inner { padding-block: clamp(44px, 7vw, 84px); }
+  .sp-hero__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .sp-hero__kicker { margin: 0; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .sp-lang { padding: 6px 12px; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; text-decoration: none; font-size: .8rem; font-weight: 700; }
+  .sp-lang:hover, .sp-lang:focus-visible { background: #fff; color: var(--ink); }
+  .sp-hero h1 { margin: 0 0 16px; font-size: clamp(2.5rem, 7vw, 4.6rem); line-height: .98; letter-spacing: -.05em; }
+  .sp-hero__lead { max-width: 760px; margin: 0 0 20px; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.45; }
+  .sp-hero__meta { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 28px; font-weight: 700; }
+  .sp-hero__cta { background: #fff; color: var(--ink); }
+  .sp-hero__cta:hover { background: #f1f1f2; }
+
+  .sp-tiles { border-bottom: 1px solid var(--line); }
+  .sp-tiles__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sp-tile { display: grid; gap: 4px; align-content: start; padding: 26px 22px; border-left: 1px solid var(--line); }
+  .sp-tile:first-child { border-left: 0; padding-left: 0; }
+  .sp-tile strong { font-family: var(--font-display); font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.05; letter-spacing: -.03em; }
+  .sp-tile span { color: var(--muted); font-size: .9rem; line-height: 1.4; }
+  .sp-tile--plain { padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+  .sp-tile--plain:first-child { padding-left: 22px; border-left: 1px solid var(--line); }
+  .sp-tile--plain strong { font-size: 1.5rem; }
+
+  /* CHARTS */
+  .viz { margin: 0; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+  .viz figcaption { margin-bottom: 18px; font-family: var(--font-display); font-weight: 600; font-size: 1rem; }
+  .viz__note { margin: 16px 0 0; color: var(--muted); font-size: .82rem; }
+  .viz__table { margin-top: 16px; font-size: .85rem; }
+  .viz__table summary { cursor: pointer; color: var(--muted); font-weight: 700; }
+  .viz__table table { width: 100%; margin-top: 10px; border-collapse: collapse; }
+  .viz__table th, .viz__table td { padding: 7px 10px 7px 0; border-top: 1px solid var(--grid); text-align: left; font-weight: 500; }
+  .viz__table thead th { border-top: 0; color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; }
+  .viz__table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .bars { display: grid; gap: 10px; align-content: start; }
+  .bars__row { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 12px; border-radius: 6px; }
+  .bars__row:focus-visible { outline: 2px solid var(--series-1); outline-offset: 3px; }
+  .bars__label { display: grid; min-width: 0; font-size: .86rem; line-height: 1.3; }
+  .bars__label small { color: var(--muted); font-size: .78rem; }
+  .bars__track { display: flex; align-items: center; gap: 8px; min-width: 0; border-left: 1px solid var(--grid); }
+  .bars__bar { flex: 0 0 auto; width: calc(var(--w) * (100% - 108px)); min-width: 2px; height: 20px; border-radius: 0 4px 4px 0; background: var(--series-1); }
+  .bars__bar--projected { background: var(--series-1-soft); }
+  .bars__row:hover .bars__bar { filter: brightness(.9); }
+  .bars__value { font-size: .86rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bars__value em { margin-left: 6px; color: var(--muted); font-style: normal; font-weight: 500; }
+  .bars--wide { gap: 16px; }
+  .bars--wide .bars__row { grid-template-columns: minmax(150px, 300px) minmax(0, 1fr); gap: 18px; }
+  .bars--wide .bars__bar { height: 24px; width: calc(var(--w) * (100% - 132px)); }
+  .bars--wide .bars__label strong { font-family: var(--font-display); font-size: 1.05rem; }
+  .bars--wide .bars__label span { color: var(--muted); }
+  .bars--compact { gap: 6px; }
+  .bars--compact .bars__row { grid-template-columns: 30px minmax(0, 1fr); gap: 8px; }
+  .bars--compact .bars__bar { height: 14px; width: calc(var(--w) * (100% - 58px)); }
+
+  .seg { display: flex; gap: 2px; height: 28px; }
+  .seg__part { flex: 1 1 0; min-width: 4px; display: flex; align-items: center; padding-inline: 8px; overflow: visible; border-radius: 4px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+  .seg__part:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .seg__part--1 { background: var(--series-1); color: #fff; }
+  .seg__part--2 { background: var(--series-2); color: #1b1b1c; }
+  .seg__part--3 { background: var(--series-3); color: #fff; }
+  .legend { display: grid; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; font-size: .86rem; }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .legend li span { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .legend__key { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 3px; }
+  .legend__key--1 { background: var(--series-1); }
+  .legend__key--2 { background: var(--series-2); }
+  .legend__key--3 { background: var(--series-3); }
+
+  .sp-audience { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .viz--span { grid-column: 1 / -1; }
+  .sp-states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 36px; }
+  .sp-aside { max-width: var(--content); margin: 26px 0 0; padding-left: 16px; border-left: 3px solid var(--line); color: #4f5257; }
+
+  .sp-subtitle { margin: 44px 0 18px; font-size: 1.3rem; letter-spacing: -.02em; }
+  .sp-subtitle--small { margin: 30px 0 14px; font-size: .78rem; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); }
+  .sp-events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .sp-event { display: flex; flex-direction: column; }
+  .sp-event:last-child { grid-column: 1 / -1; }
+  .sp-event > p:not(.card__eyebrow) { flex: 1; font-size: .92rem; }
+  .sp-event__stats { display: flex; gap: 28px; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
+  .sp-event__stats dt { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; }
+  .sp-event__stats dd { margin: 0; font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+  .sp-event__stats dd.sp-event__note { font-size: 1.05rem; line-height: 1.75; }
+
+  .sp-venue-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .sp-venue { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  /* FLOOR PLAN — proportions come from the measures in the data file (metres). */
+  .plan { display: grid; gap: 3px; padding: 3px; border-radius: 10px; background: #2f3338; }
+  .plan__area { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; padding: clamp(8px, 2vw, 18px); border-radius: 6px; background: #eef0f2; font-size: clamp(.72rem, 1.5vw, .9rem); line-height: 1.3; }
+  .plan__area:focus-visible { outline: 3px solid var(--series-2); outline-offset: -3px; }
+  .plan__area strong { font-family: var(--font-display); font-size: clamp(.82rem, 1.8vw, 1.08rem); line-height: 1.2; }
+  .plan__area span { color: #4f5257; font-variant-numeric: tabular-nums; }
+  .plan__area--booths { grid-row: 1 / -1; background-color: #d7eef3; background-image: linear-gradient(to right, rgba(11,143,166,.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(11,143,166,.28) 1px, transparent 1px); background-size: calc(100% / 9) calc(100% / 14); }
+  .plan__tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0 0; }
+  .plan__tags em, .plan__naming { padding: 2px 9px; border-radius: 999px; font-size: clamp(.66rem, 1.3vw, .76rem); font-style: normal; font-weight: 700; white-space: nowrap; }
+  .plan__tags em { border: 1px dashed var(--series-1); background: #fff; color: #0a5f6f; }
+  .plan__naming { border: 1px dashed #b3301f; background: #fff; color: #b3301f; }
+  .plan__area--corridor { grid-row: 1 / -1; align-items: center; padding: 4px; background: repeating-linear-gradient(135deg, #f7f7f8 0 8px, #e9eaed 8px 9px); }
+  .plan__area--corridor span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-size: clamp(.64rem, 1.3vw, .78rem); }
+  .plan__subtitle { margin: 26px 0 12px; font-family: var(--font-display); font-size: 1rem; font-weight: 600; }
+  .rooms { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .rooms__room { display: grid; place-content: center; justify-items: center; width: 76px; aspect-ratio: 1; border: 2px solid #2f3338; border-radius: 6px; background: #eef0f2; line-height: 1.15; }
+  .rooms__room--small { width: 54px; }
+  .rooms__room strong { font-family: var(--font-display); font-size: 1.05rem; }
+  .rooms__room span { color: #4f5257; font-size: .68rem; }
+  .rooms__room:focus-visible { outline: 3px solid var(--series-2); outline-offset: 2px; }
+  .sp-video { margin: 0; }
+  .sp-video video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); background: #000; }
+  .sp-video figcaption { margin-top: 8px; color: var(--muted); font-size: .84rem; }
+  .sp-photos { display: grid; gap: 18px; }
+  .sp-photos img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: var(--radius); }
+
+  .sp-names { margin: 0; padding: 0; list-style: none; }
+  .sp-full { margin-top: 22px; border: 1px solid var(--line, #d9dee5); border-radius: 12px; background: #fff; }
+  .sp-full > summary { cursor: pointer; padding: 14px 18px; font-weight: 700; }
+  .sp-full[open] > summary { border-bottom: 1px solid var(--line, #d9dee5); }
+  .sp-full__group { padding: 16px 18px 4px; }
+  .sp-full__group h4 { margin: 0 0 10px; font-size: .95rem; }
+  .sp-full__list { list-style: none; margin: 0; padding: 0; columns: 4 190px; column-gap: 28px; font-size: .88rem; }
+  .sp-full__list li { padding: 4px 0; break-inside: avoid; }
+  .sp-full__group:last-child { padding-bottom: 14px; }
+  .sp-industry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; align-items: start; }
+  .bars--rank .bars__row { grid-template-columns: minmax(0, 190px) minmax(0, 1fr); }
+  .bars--rank .bars__bar { width: calc(var(--w) * (100% - 44px)); }
+  .bars__bar--institute { background: var(--series-3); }
+  .bars__bar--hospital { background: var(--series-2); }
+  .sp-past-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .mark { display: inline-block; flex: 0 0 auto; width: 12px; height: 12px; }
+  .mark--bracis { border-radius: 50%; background: var(--series-1); }
+  .mark--sbbd { border-radius: 3px; background: var(--series-2); }
+  .logo { display: grid; place-items: center; width: 120px; height: 66px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .logo img { max-width: 100%; max-height: 46px; width: auto; height: auto; object-fit: contain; }
+  .logo--dark { background: #1f2933; border-color: #1f2933; }
+  .logo--row { width: 112px; height: 44px; padding: 6px 10px; border-radius: 8px; }
+  .logo--row img { max-height: 30px; }
+  .logo:focus-visible, .presence__cell:focus-visible { outline: 3px solid var(--series-2); outline-offset: 2px; }
+  .logos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .grid-scroll { overflow-x: auto; }
+  .presence { width: 100%; min-width: 560px; border-collapse: collapse; }
+  .presence th, .presence td { padding: 5px 4px; border-top: 1px solid var(--grid); text-align: center; }
+  .presence thead th { border-top: 0; color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+  .presence th:first-child { position: sticky; left: 0; z-index: 1; width: 128px; background: #fff; text-align: left; }
+  .presence__cell { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 32px; min-height: 28px; border-radius: 6px; }
+  .legend--inline { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  .years { display: grid; }
+  .years__head, .years__row { display: grid; grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+  .years__head { padding-bottom: 10px; color: var(--muted); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; }
+  .years__head span { display: flex; align-items: center; gap: 8px; }
+  .years__row { padding: 18px 0; border-top: 1px solid var(--line); }
+  .years__row h4 { margin: 0; font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -.03em; line-height: 68px; }
+  .years__label { display: none; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--muted); font-size: .74rem; font-weight: 700; letter-spacing: .09em; }
+
+
+  .sp-contact { background: var(--dark); color: #fff; }
+  .sp-contact__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 72px); align-items: start; }
+  .sp-contact h2 { margin: 0 0 12px; font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.08; letter-spacing: -.035em; }
+  .sp-contact .lead { color: #c9cbcf; }
+  .sp-contact__cta { margin-top: 26px; }
+  .sp-contact__people h3 { margin: 0 0 12px; font-size: .78rem; text-transform: uppercase; letter-spacing: .09em; color: #aeb0b4; }
+  .sp-contact__people ul { margin: 0; padding: 0; list-style: none; }
+  .sp-contact__people li { display: grid; padding: 11px 0; border-top: 1px solid #3c3d40; }
+  .sp-contact__people li span { color: #b9bbbf; font-size: .88rem; }
+
+  .sp-tip { position: fixed; z-index: 100; max-width: min(320px, calc(100vw - 16px)); padding: 7px 10px; border-radius: 7px; background: var(--dark); color: #fff; font-size: .8rem; line-height: 1.35; pointer-events: none; box-shadow: 0 8px 22px rgba(0,0,0,.2); }
+
+  @media (max-width: 900px) {
+    .sp-tiles__grid, .sp-venue-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sp-tiles__grid .sp-tile:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .sp-tiles__grid .sp-tile:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .sp-audience, .sp-events, .sp-venue, .sp-contact__grid, .sp-industry { grid-template-columns: 1fr; }
+    .years__head { display: none; }
+    .years__row { grid-template-columns: 1fr; gap: 14px; }
+    .years__row h4 { line-height: 1.1; }
+    .years__label { display: flex; }
+    .years__lane--empty { display: none; }
+    .bars--wide .bars__row { grid-template-columns: 1fr; gap: 6px; }
+  }
+  @media (max-width: 600px) {
+    .viz { padding: 18px; }
+    .plan { aspect-ratio: 1 / 1.1 !important; }
+    .sp-states { grid-template-columns: 1fr; }
+    .sp-venue-stats { grid-template-columns: 1fr; }
+    .logo { width: calc((100% - 16px) / 3); height: 56px; padding: 8px; }
+    .logo img { max-height: 38px; }
+    .logo--row { width: 96px; }
+    .bars--rank .bars__row { grid-template-columns: minmax(0, 130px) minmax(0, 1fr); }
+  }
+</style>

@@ -8,6 +8,8 @@ import { sbc, isSbc } from './sbc.config.mjs';
    Links internos e assets devem passar por withBase() (src/utils/paths.ts) para respeitar o destino. */
 const editionRoot = `/${sbc.edition}`;
 const sbcHome = `${editionRoot}/${sbc.homeSlug}/`;
+/* Unlisted pages (noindex): kept out of the sitemap in both targets. */
+const unlisted = (page) => /\/(patrocinio|sponsorship)\/$/.test(new URL(page).pathname);
 
 export default defineConfig({
   site: isSbc ? sbc.site : 'https://malta-lab.github.io',
@@ -17,10 +19,10 @@ export default defineConfig({
       isSbc
         ? {
             /* Only the pages we actually publish on the SBC server. */
-            filter: (page) => new URL(page).pathname.startsWith(`${editionRoot}/`),
+            filter: (page) => new URL(page).pathname.startsWith(`${editionRoot}/`) && !unlisted(page),
             customPages: [`${sbc.site}${sbcHome}`]
           }
-        : {}
+        : { filter: (page) => !unlisted(page) }
     )
   ],
   build: {
