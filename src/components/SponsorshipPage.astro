@@ -553,7 +553,7 @@ const fits = (share: number) => share >= 12;
   .logo--row img { max-height: 30px; }
   .logo:focus-visible, .presence__cell:focus-visible { outline: 3px solid var(--series-2); outline-offset: 2px; }
   .logos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .grid-scroll { overflow-x: auto; }
+  .grid-scroll { position: relative; overflow-x: auto; }
   .presence { width: 100%; min-width: 560px; border-collapse: collapse; }
   .presence th, .presence td { padding: 5px 4px; border-top: 1px solid var(--grid); text-align: center; }
   .presence thead th { border-top: 0; color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
@@ -583,6 +583,7 @@ const fits = (share: number) => share >= 12;
 
   @media (max-width: 900px) {
     .sp-tiles__grid, .sp-venue-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sp-past-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .sp-tiles__grid .sp-tile:nth-child(odd) { border-left: 0; padding-left: 0; }
     .sp-tiles__grid .sp-tile:nth-child(n + 3) { border-top: 1px solid var(--line); }
     .sp-audience, .sp-events, .sp-venue, .sp-contact__grid, .sp-industry { grid-template-columns: 1fr; }
@@ -600,7 +601,14 @@ const fits = (share: number) => share >= 12;
     .sp-venue-stats { grid-template-columns: 1fr; }
     .logo { width: calc((100% - 16px) / 3); height: 56px; padding: 8px; }
     .logo img { max-height: 38px; }
-    .logo--row { width: 96px; }
+    .logo--row { width: 68px; height: 36px; padding: 4px 6px; }
+    .logo--row img { max-height: 24px; }
+    .presence { min-width: 0; }
+    .presence th, .presence td { padding: 5px 1px; }
+    .presence th:first-child { width: 70px; }
+    .presence thead th:first-child { font-size: .68rem; letter-spacing: 0; }
+    .presence__cell { min-width: 20px; gap: 1px; }
+    .presence .mark { width: 9px; height: 9px; }
     .bars--rank .bars__row { grid-template-columns: minmax(0, 130px) minmax(0, 1fr); }
   }
 </style>
