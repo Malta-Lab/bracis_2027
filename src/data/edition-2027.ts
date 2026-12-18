@@ -33,8 +33,8 @@ export const edition2027 = {
   /* LOGO ANUAL
      SVG é preferível. Para PNG: fundo transparente, 1600×700 px recomendado,
      mínimo 1200 px de largura e idealmente até ~700 KB. */
-  editionLogo: '/assets/2027/bracis-2027-logo.svg',
-  editionLogoAlt: 'BRACIS 2027 edition logo',
+  editionLogo: '/assets/2027/bracis-2027-logo.png',
+  editionLogoAlt: 'SBBD and BRACIS 2027 joint logo, with the Usina do Gasômetro in front of a red sun',
 
   registration: {
     statusTitle: 'Registration opening soon', // Ideal ≤45 caracteres.
