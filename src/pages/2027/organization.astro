@@ -1,28 +1,36 @@
 ---
 import EditionLayout from '../../layouts/EditionLayout.astro';
 import Icon from '../../components/Icon.astro';
-import { edition2027 as edition } from '../../data/edition-2027';
+import { getEdition2027 } from '../../data/edition-2027';
+import { asLang, translator } from '../../i18n';
+/* IDIOMA: esta página também gera /2027/pt/organization/ (src/pages/2027/pt/organization.astro).
+   Textos: t('English', 'Português'). Nomes de comitês e cargos ficam em inglês nos dois idiomas. */
+const lang = asLang(Astro.props.lang);
+const t = translator(lang);
+const edition = getEdition2027(lang);
+const placeholderInstitution = t('Institution / University', 'Instituição / Universidade');
+const placeholderName = (n: number) => t(`Organizer Name ${n}`, `Nome do organizador ${n}`);
 const organizers = [
   { name: 'Rodrigo C. Barros', role: 'General Chair', institution: 'PUCRS' },
   { name: 'Mariana Recamonde-Mendoza', role: 'General Chair', institution: 'UFRGS' },
   { name: 'Lucas S. Kupssinskü', role: 'General Chair', institution: 'PUCRS' },
-  { name: 'Organizer Name 3', role: 'Program Chair', institution: 'Institution / University' },
-  { name: 'Organizer Name 4', role: 'Program Chair', institution: 'Institution / University' },
-  { name: 'Organizer Name 5', role: 'Local Organization Chair', institution: 'Institution / University' },
-  { name: 'Organizer Name 6', role: 'Publicity Chair', institution: 'Institution / University' },
-  { name: 'Organizer Name 7', role: 'Proceedings Chair', institution: 'Institution / University' },
-  { name: 'Organizer Name 8', role: 'Web / Communication Chair', institution: 'Institution / University' },
+  { name: placeholderName(3), role: 'Program Chair', institution: placeholderInstitution },
+  { name: placeholderName(4), role: 'Program Chair', institution: placeholderInstitution },
+  { name: placeholderName(5), role: 'Local Organization Chair', institution: placeholderInstitution },
+  { name: placeholderName(6), role: 'Publicity Chair', institution: placeholderInstitution },
+  { name: placeholderName(7), role: 'Proceedings Chair', institution: placeholderInstitution },
+  { name: placeholderName(8), role: 'Web / Communication Chair', institution: placeholderInstitution },
 ];
 ---
-<EditionLayout edition={edition} activePage="organization" title="Organization">
-  <section class="page-intro section"><div class="container"><p class="section-kicker">Conference team</p><h1>Organization</h1><p class="lead">Present the people responsible for the edition with consistent portraits, role names and institutional affiliations.</p></div></section>
+<EditionLayout edition={edition} lang={lang} activePage="organization" title={t('Organization', 'Organização')}>
+  <section class="page-intro section"><div class="container"><p class="section-kicker">{t('Conference team', 'Equipe da conferência')}</p><h1>{t('Organization', 'Organização')}</h1><p class="lead">{t('Present the people responsible for the edition with consistent portraits, role names and institutional affiliations.', 'Apresente as pessoas responsáveis pela edição com retratos, nomes de cargos e afiliações institucionais em formato consistente.')}</p></div></section>
 
-  <section class="section section--alt"><div class="container"><div class="section__heading"><h2>Organizing Committee</h2><p>Use the same crop, lighting and background treatment for all portraits whenever possible.</p></div>
+  <section class="section section--alt"><div class="container"><div class="section__heading"><h2>Organizing Committee</h2><p>{t('Use the same crop, lighting and background treatment for all portraits whenever possible.', 'Use o mesmo enquadramento, a mesma iluminação e o mesmo tratamento de fundo em todos os retratos, sempre que possível.')}</p></div>
     <!-- FOTOS DOS ORGANIZADORES: 600×600 px, JPG/WebP, idealmente ≤180 KB. -->
-    <div class="people-grid people-grid--4">{organizers.map((person)=><article class="person-card"><div class="person-card__photo" aria-label="Photo placeholder"><span>PHOTO<br/>600×600</span></div><div class="person-card__body"><span class="person-card__role">{person.role}</span><h3>{person.name}</h3><p>{person.institution}</p></div></article>)}</div>
+    <div class="people-grid people-grid--4">{organizers.map((person)=><article class="person-card"><div class="person-card__photo" aria-label={t('Photo placeholder', 'Espaço reservado para foto')}><span>{t('PHOTO', 'FOTO')}<br/>600×600</span></div><div class="person-card__body"><span class="person-card__role">{person.role}</span><h3>{person.name}</h3><p>{person.institution}</p></div></article>)}</div>
   </div></section>
 
-  <section class="section"><div class="container"><div class="section__heading"><h2>Program Committee</h2><p>For long committees, use an alphabetical text list instead of a portrait card for every member.</p></div><div class="name-columns">{Array.from({length:18},(_,i)=><span>Member {i+1} — Institution</span>)}</div></div></section>
+  <section class="section"><div class="container"><div class="section__heading"><h2>Program Committee</h2><p>{t('For long committees, use an alphabetical text list instead of a portrait card for every member.', 'Para comitês longos, use uma lista de nomes em ordem alfabética em vez de um cartão com retrato para cada membro.')}</p></div><div class="name-columns">{Array.from({length:18},(_,i)=><span>{t(`Member ${i+1} — Institution`, `Membro ${i+1} — Instituição`)}</span>)}</div></div></section>
 
-  <section class="section section--alt"><div class="container"><div class="section__heading"><h2>Contact</h2></div><div class="contact-panel"><span class="card-icon"><Icon name="mail" /></span><div><h3>Email</h3><p>Edition contact email: <a class="text-link text-link--inline" href="mailto:edition-email@example.org">edition-email@example.org</a></p></div></div></div></section>
+  <section class="section section--alt"><div class="container"><div class="section__heading"><h2>{t('Contact', 'Contato')}</h2></div><div class="contact-panel"><span class="card-icon"><Icon name="mail" /></span><div><h3>{t('Email', 'E-mail')}</h3><p>{t('Edition contact email:', 'E-mail de contato da edição:')} <a class="text-link text-link--inline" href="mailto:edition-email@example.org">edition-email@example.org</a></p></div></div></div></section>
 </EditionLayout>

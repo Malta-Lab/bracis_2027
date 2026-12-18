@@ -2,12 +2,19 @@
 import GlobalLayout from './GlobalLayout.astro';
 import Icon from '../components/Icon.astro';
 import { withBase } from '../utils/paths';
-const { edition, activePage = 'home', title, description } = Astro.props;
+import { asLang, localizedPath, translator } from '../i18n';
+/* `edition` must already be in the page language: use getEdition2027(lang) in the page.
+   Editions with `languages: ['en', 'pt']` in their data file get the EN | PT switch in the header. */
+const { edition, activePage = 'home', title, description, lang: langProp = 'en' } = Astro.props;
+const lang = asLang(langProp);
+const t = translator(lang);
+const link = (path) => withBase(localizedPath(path, lang));
+const translated = Boolean(edition.languages?.includes('pt'));
 const pageTitle = title ? `${title} — BRACIS ${edition.year}` : `BRACIS ${edition.year}`;
 const pageDescription = description ?? `${edition.conferenceName}, ${edition.city}, ${edition.country}.`;
 const currentPath = Astro.url.pathname;
 ---
-<GlobalLayout title={pageTitle} description={pageDescription} edition={edition.year}>
+<GlobalLayout title={pageTitle} description={pageDescription} edition={edition.year} lang={lang} translated={translated}>
   <!-- CABEÇALHO PADRÃO DA EDIÇÃO
        Os dados compartilhados vêm de src/data/edition-AAAA.ts.
        O banner usa um degradê de DUAS CORES configurável por edição e não usa foto. -->
@@ -32,7 +39,7 @@ const currentPath = Astro.url.pathname;
       <div class="edition-hero__brand">
         <!-- LOGO ANUAL: SVG preferido; PNG transparente 1600×700 px recomendado.
              O card em glassmorphism é deliberadamente quase branco para garantir legibilidade. -->
-        <a class="edition-logo-card" href={withBase(`/${edition.year}/`)} aria-label={`BRACIS ${edition.year} home`}>
+        <a class="edition-logo-card" href={link(`/${edition.year}/`)} aria-label={t(`BRACIS ${edition.year} home`, `Página inicial do BRACIS ${edition.year}`)}>
           <img src={withBase(edition.editionLogo)} alt={edition.editionLogoAlt} width="460" height="190" loading="eager" decoding="async" />
         </a>
       </div>
@@ -44,10 +51,10 @@ const currentPath = Astro.url.pathname;
   <div class="edition-nav" style={`--edition-accent:${edition.accentColor};`}>
     <div class="container edition-nav__inner">
       <div class="edition-nav__links-wrap">
-        <a class={`edition-home-link ${activePage === 'home' ? 'is-active' : ''}`} href={withBase(`/${edition.year}/`)} aria-label={`BRACIS ${edition.year} edition home`}>
-          <span>Home</span>
+        <a class={`edition-home-link ${activePage === 'home' ? 'is-active' : ''}`} href={link(`/${edition.year}/`)} aria-label={t(`BRACIS ${edition.year} edition home`, `Página inicial da edição BRACIS ${edition.year}`)}>
+          <span>{t('Home', 'Início')}</span>
         </a>
-        <nav aria-label={`BRACIS ${edition.year} edition navigation`}>
+        <nav aria-label={t(`BRACIS ${edition.year} edition navigation`, `Navegação da edição BRACIS ${edition.year}`)}>
           <ul class="edition-links">
             {edition.nav.map((item) => (
               <li class={item.children ? 'edition-links__dropdown' : ''}>
@@ -59,7 +66,7 @@ const currentPath = Astro.url.pathname;
                     </summary>
                     <div class="nav-dropdown__panel">
                       {item.children.map((child) => (
-                        <a href={withBase(child.href)} class={currentPath === withBase(child.href) ? 'is-current' : ''} aria-current={currentPath === withBase(child.href) ? 'page' : undefined}>
+                        <a href={link(child.href)} class={currentPath === link(child.href) ? 'is-current' : ''} aria-current={currentPath === link(child.href) ? 'page' : undefined}>
                           <span>{child.label}</span>
                           {child.description && <small>{child.description}</small>}
                         </a>
@@ -67,7 +74,7 @@ const currentPath = Astro.url.pathname;
                     </div>
                   </details>
                 ) : (
-                  <a class={activePage === item.key ? 'is-active' : ''} href={withBase(item.href)} aria-current={activePage === item.key ? 'page' : undefined}>
+                  <a class={activePage === item.key ? 'is-active' : ''} href={link(item.href)} aria-current={activePage === item.key ? 'page' : undefined}>
                     <span>{item.label}</span>
                   </a>
                 )}
@@ -77,13 +84,13 @@ const currentPath = Astro.url.pathname;
         </nav>
       </div>
 
-      <div class="registration-status" aria-label="Registration status">
+      <div class="registration-status" aria-label={t('Registration status', 'Situação das inscrições')}>
         <Icon name="calendar" size={20} class="registration-status__icon" />
         <div class="registration-status__copy">
           <span class="registration-status__label">{edition.registration.statusTitle}</span>
           <span class="registration-status__detail">{edition.registration.statusDetail}</span>
         </div>
-        <a class="btn btn--primary btn--compact" href={withBase(edition.registration.ctaHref)}>{edition.registration.ctaLabel} →</a>
+        <a class="btn btn--primary btn--compact" href={link(edition.registration.ctaHref)}>{edition.registration.ctaLabel} →</a>
       </div>
     </div>
   </div>

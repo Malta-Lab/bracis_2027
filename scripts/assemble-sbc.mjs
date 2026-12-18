@@ -35,6 +35,10 @@ await cp(join(dist, 'assets'), join(out, 'assets'), {
 await mkdir(join(out, sbc.homeSlug), { recursive: true });
 await cp(join(dist, 'index.html'), join(out, sbc.homeSlug, 'index.html'));
 
+/* Its Portuguese version: dist/pt/index.html -> 2027/pt/about-bracis/index.html */
+await mkdir(join(out, 'pt', sbc.homeSlug), { recursive: true });
+await cp(join(dist, 'pt', 'index.html'), join(out, 'pt', sbc.homeSlug, 'index.html'));
+
 /* Sitemap: a single file inside the edition folder (the generated index points at the domain root). */
 await cp(join(dist, 'sitemap-0.xml'), join(out, 'sitemap.xml'));
 

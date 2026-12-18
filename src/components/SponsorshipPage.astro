@@ -44,7 +44,7 @@ const stateColumns = [audience.states.slice(0, half), audience.states.slice(half
 /* A segment prints its share only when it is wide enough to hold the text. */
 const fits = (share: number) => share >= 12;
 ---
-<GlobalLayout title={`${t.title} — BRACIS + SBBD ${edition.year}`} description={t.description} edition={edition.year} lang={lang === 'pt' ? 'pt-BR' : 'en'} noindex>
+<GlobalLayout title={`${t.title} — BRACIS + SBBD ${edition.year}`} description={t.description} edition={edition.year} lang={lang} alternates={routes} noindex>
   <main id="content" class="sp" style={`--edition-accent:${edition.accentColor};`}>
     <header class="sp-hero" style={`--edition-gradient-start:${edition.heroGradientStart};--edition-gradient-end:${edition.heroGradientEnd};`}>
       <div class="container sp-hero__inner">

@@ -1,0 +1,10 @@
+---
+/* Portuguese version of src/pages/2027/events/[slug].astro. The content lives in that file. */
+import Page from "../../events/[slug].astro";
+import { subevents2027 } from "../../../../data/subevents-2027";
+
+export function getStaticPaths() {
+  return subevents2027.map((event) => ({ params: { slug: event.slug } }));
+}
+---
+<Page lang="pt" />

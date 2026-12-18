@@ -58,6 +58,13 @@ button, select { font: inherit; }
 .year-picker { display: flex; align-items: center; gap: 8px; }
 .year-picker label { font-size: .75rem; color: #aeb0b4; }
 .year-picker select { border: 1px solid #505155; background: #222326; color: #fff; border-radius: 8px; padding: 7px 9px; }
+.global-tools { display: flex; align-items: center; gap: 14px; }
+/* Seletor de idioma: dois links (EN | PT); o idioma atual fica destacado. */
+.lang-switch { display: inline-flex; border: 1px solid #505155; border-radius: 8px; overflow: hidden; }
+.lang-switch a { padding: 7px 10px; color: #d8d9db; font-size: .78rem; font-weight: 700; letter-spacing: .04em; line-height: 1.35; text-decoration: none; }
+.lang-switch a + a { border-left: 1px solid #505155; }
+.lang-switch a:hover, .lang-switch a:focus-visible { background: #2a2b2d; color: #fff; }
+.lang-switch a.is-active { background: #fff; color: var(--dark); }
 .menu-toggle { display: none; background: transparent; color: #fff; border: 1px solid #555; border-radius: 8px; padding: 7px 10px; }
 
 /* CABEÇALHO DA EDIÇÃO — degradê de 2 cores + logo em glassmorphism */
@@ -280,7 +287,7 @@ main section { scroll-margin-top: 80px; }
   .menu-toggle { display: block; }
   .global-links { display: none; width: 100%; flex-direction: column; align-items: stretch; }
   .global-links.is-open { display: flex; }
-  .year-picker { margin-left: auto; }
+  .global-tools { margin-left: auto; }
 
   .edition-hero__grid { min-height: 0; grid-template-columns: 1fr; gap: 24px; padding-block: 30px; }
   .edition-hero__brand { justify-content: flex-start; order: -1; }
@@ -312,6 +319,8 @@ main section { scroll-margin-top: 80px; }
   .brand--sbc .brand-logo { height: 28px; }
   .container { width: min(calc(100% - 28px),var(--max)); }
   .year-picker label { display: none; }
+  .global-tools { gap: 8px; }
+  .lang-switch a { padding: 7px 8px; }
   .edition-hero__title { margin: 0 0 18px; max-width: 690px; font-family: var(--font-display); font-size: clamp(1.6rem, 2.4vw, 2.35rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; text-transform: uppercase; }
   .edition-logo-card { width: 100%; min-height: 132px; }
   .edition-nav__links-wrap { display: block; overflow: visible; }

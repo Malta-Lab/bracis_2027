@@ -7,7 +7,8 @@ export const sbc = {
   site: 'https://bracis.sbc.org.br',
   /* Edition folder we can write to on the server. */
   edition: '2027',
-  /* The annual page (src/pages/index.astro) is published at /2027/<homeSlug>/ instead of /. */
+  /* The annual page (src/pages/index.astro) is published at /2027/<homeSlug>/ instead of /.
+     Its Portuguese version (src/pages/pt/index.astro) goes to /2027/pt/<homeSlug>/. */
   homeSlug: 'about-bracis'
 };
 

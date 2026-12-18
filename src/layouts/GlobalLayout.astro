@@ -1,9 +1,22 @@
 ---
 import '../styles/global.css';
 import { withBase } from '../utils/paths';
-const { title = 'BRACIS — Brazilian Conference on Intelligent Systems', description = 'Brazilian Conference on Intelligent Systems', edition = '2027', current = false, lang = 'en', noindex = false } = Astro.props;
+import { asLang, htmlLang, languageName, languages, localizedPath, sitePath, translator } from '../i18n';
+/* LANGUAGE
+   `lang` accepts 'en', 'pt' or 'pt-BR'. English is the default.
+   `translated`: set it when the page exists in both languages under the standard URLs
+   (/2027/x/ and /2027/pt/x/); the header then shows the EN | PT switch.
+   `alternates`: use it instead when the two versions have unrelated URLs, e.g.
+   { en: '/2027/sponsorship/', pt: '/2027/patrocinio/' }. */
+const { title = 'BRACIS — Brazilian Conference on Intelligent Systems', description = 'Brazilian Conference on Intelligent Systems', edition = '2027', current = false, lang: langProp = 'en', noindex = false, translated = false, alternates } = Astro.props;
+const lang = asLang(langProp);
+const t = translator(lang);
+const here = sitePath(Astro.url.pathname, import.meta.env.BASE_URL);
+const versions = alternates ?? (translated ? { en: localizedPath(here, 'en'), pt: localizedPath(here, 'pt') } : null);
+const absolute = (path) => (Astro.site ? new URL(withBase(path), Astro.site).href : withBase(path));
+const link = (path) => withBase(localizedPath(path, lang));
 const editions = [
-  { year: '2027', href: '/2027/', external: false },
+  { year: '2027', href: localizedPath('/2027/', lang), external: false },
   { year: '2026', href: '/2026/', external: false },
   { year: '2025', href: 'https://bracis.sbc.org.br/2025/', external: true },
   { year: '2024', href: 'https://bracis.sbc.org.br/2024/', external: true },
@@ -11,24 +24,26 @@ const editions = [
 ];
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={htmlLang[lang]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
+    {versions && !noindex && languages.map((code) => <link rel="alternate" hreflang={htmlLang[code]} href={absolute(versions[code])} />)}
+    {versions && !noindex && <link rel="alternate" hreflang="x-default" href={absolute(versions.en)} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <a class="skip-link" href="#content">Skip to content</a>
+    <a class="skip-link" href="#content">{t('Skip to content', 'Ir para o conteúdo')}</a>
     <header class="global-nav">
       <div class="container global-nav__inner">
         <!-- LOGO GERAL: substitua o marcador abaixo pelo SVG/PNG oficial da BRACIS. Recomendado: SVG horizontal, até 180×48 px. -->
         <div class="brand-group">
-        <a class="brand" href={withBase('/')} aria-label="BRACIS — home">
+        <a class="brand" href={link('/')} aria-label={t('BRACIS — home', 'BRACIS — página inicial')}>
           <img
             src={withBase('/assets/logo-bracis-branca.svg')}
             alt="BRACIS — Brazilian Conference on Intelligent Systems"
@@ -46,20 +61,37 @@ const editions = [
         </a>
         </div>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="global-menu">Menu</button>
-        <nav id="global-menu" aria-label="BRACIS global navigation">
+        <nav id="global-menu" aria-label={t('BRACIS global navigation', 'Navegação geral do BRACIS')}>
           <ul class="global-links">
-            <li><a href={withBase('/#about')}>About BRACIS</a></li>
-            <li><a href={withBase('/#editions')}>Editions</a></li>
+            <li><a href={link('/#about')}>{t('About BRACIS', 'Sobre o BRACIS')}</a></li>
+            <li><a href={link('/#editions')}>{t('Editions', 'Edições')}</a></li>
             <li><a href="https://www.sbc.org.br/" target="_blank" rel="noopener">SBC ↗</a></li>
-            <li><a href={withBase('/#contact')}>Contact</a></li>
+            <li><a href={link('/#contact')}>{t('Contact', 'Contato')}</a></li>
           </ul>
         </nav>
-        <div class="year-picker">
-          <label for="year">Edition</label>
-          <select id="year" aria-label="Select BRACIS edition">
-            <option value="" selected>Select year</option>
-            {editions.map((item) => <option value={withBase(item.href)} data-external={item.external ? 'true' : 'false'}>{item.year}</option>)}
-          </select>
+        <div class="global-tools">
+          <div class="year-picker">
+            <label for="year">{t('Edition', 'Edição')}</label>
+            <select id="year" aria-label={t('Select BRACIS edition', 'Selecionar a edição do BRACIS')}>
+              <option value="" selected>{t('Select year', 'Selecionar ano')}</option>
+              {editions.map((item) => <option value={withBase(item.href)} data-external={item.external ? 'true' : 'false'}>{item.year}</option>)}
+            </select>
+          </div>
+          {/* LANGUAGE SWITCH: plain links to the same page in the other language. English is the default. */}
+          {versions && (
+            <div class="lang-switch" role="group" aria-label={t('Language', 'Idioma')}>
+              {languages.map((code) => (
+                <a
+                  class={code === lang ? 'is-active' : undefined}
+                  href={withBase(versions[code])}
+                  lang={htmlLang[code]}
+                  hreflang={htmlLang[code]}
+                  aria-current={code === lang ? 'true' : undefined}
+                  title={languageName[code]}
+                >{code.toUpperCase()}</a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </header>
@@ -95,15 +127,15 @@ const editions = [
         <div class="footer__grid">
           <div>
             <h2>BRACIS</h2>
-            <p>Brazilian Conference on Intelligent Systems: a recurring scientific event dedicated to Artificial and Computational Intelligence.</p>
+            <p>{t('Brazilian Conference on Intelligent Systems: a recurring scientific event dedicated to Artificial and Computational Intelligence.', 'Brazilian Conference on Intelligent Systems: um evento científico anual dedicado à Inteligência Artificial e Computacional.')}</p>
           </div>
           <div>
-            <h3>About</h3>
-            <p><a href={withBase('/#about')}>The conference</a><br /><a href={withBase('/#editions')}>Past editions</a></p>
+            <h3>{t('About', 'Sobre')}</h3>
+            <p><a href={link('/#about')}>{t('The conference', 'A conferência')}</a><br /><a href={link('/#editions')}>{t('Past editions', 'Edições anteriores')}</a></p>
           </div>
           <div>
-            <h3>External links</h3>
-            <p><a href="https://www.sbc.org.br/" target="_blank" rel="noopener">Brazilian Computer Society (SBC) ↗</a><br /><a href="mailto:bracis@sbc.org.br">bracis@sbc.org.br</a></p>
+            <h3>{t('External links', 'Links externos')}</h3>
+            <p><a href="https://www.sbc.org.br/" target="_blank" rel="noopener">{t('Brazilian Computer Society (SBC)', 'Sociedade Brasileira de Computação (SBC)')} ↗</a><br /><a href="mailto:bracis@sbc.org.br">bracis@sbc.org.br</a></p>
           </div>
         </div>
         <div class="footer__bottom">© {new Date().getFullYear()} BRACIS.</div>

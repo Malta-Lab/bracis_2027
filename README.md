@@ -1091,3 +1091,21 @@ When creating a new edition, prefer **updating data and reusing the existing tem
 Shared components and layouts should only be changed when the change is intended to affect the website system as a whole.
 
 This helps preserve visual consistency, reduce maintenance effort and keep previous BRACIS editions functional.
+---
+
+## 25. Languages
+
+The 2027 edition and the annual page are published in English and Portuguese.
+
+- English is the default language and keeps the original URLs, such as `/2027/attending/`.
+- Portuguese pages live under a `pt` segment, such as `/2027/pt/attending/`, and `/pt/` for the annual page.
+- The header shows an `EN | PT` switch that links to the same page in the other language.
+
+To write bilingual content:
+
+- In `src/data/*.ts`, wrap each visible text in `L('English', 'Português')`. Pages read the data with `getEdition2027(lang)` and `getSubevents2027(lang)`.
+- In pages, use `const t = translator(lang)` and `{t('English', 'Português')}`.
+- Wrap internal links in `localizedPath(path, lang)` before `withBase()`.
+- A new edition page needs its file in `src/pages/2027/` and a wrapper in `src/pages/2027/pt/` that imports it with `lang="pt"`.
+
+Committee and role names and the usual conference vocabulary stay in English in the Portuguese version: Program Committee, Organizing Committee, General Chair, Program Chair, Event Chairs, Call for Papers, keynote, camera-ready, full paper, short paper and proceedings. The helpers and the full list are in `src/i18n/index.ts`.
