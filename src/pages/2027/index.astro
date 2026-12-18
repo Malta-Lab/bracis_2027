@@ -7,11 +7,13 @@ const cityPhotos = [
      Use 3–6 fotos horizontais, sem texto embutido e com autorização de uso.
      VÍDEO: informe `video` (MP4 H.264, caminho local ou URL direta) e use `src` como imagem de capa (poster).
      Toca sem som, em loop, apenas quando o slide está visível.
-     Dropbox: use o link compartilhado trocando dl=0 por raw=1. */
+     Dropbox: use o link compartilhado trocando dl=0 por raw=1.
+     CRÉDITO: fotos com licença Creative Commons exigem `credit`, `license`, `licenseHref` e `source`;
+     o crédito aparece sobre a foto. As fotos atuais vêm do Wikimedia Commons e foram recortadas para 8:5. */
+  { src: '/assets/2027/city-1-usina-do-gasometro.jpg', alt: 'Usina do Gasômetro, a former power plant with a tall chimney, seen from the Guaíba', credit: 'Lenny Maidana', license: 'CC BY-SA 4.0', licenseHref: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:Usina_do_Gas%C3%B4metro_in_2025_(retouched).jpg' },
+  { src: '/assets/2027/city-2-orla-do-guaiba.jpg', alt: 'People walking along the Orla do Guaíba waterfront park in Porto Alegre', credit: 'Otávio Astor Vaz Costa', license: 'CC BY-SA 4.0', licenseHref: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:Orla_do_Gua%C3%ADba_2.jpg' },
+  { src: '/assets/2027/city-3-guaiba-sunset.jpg', alt: 'Silhouettes of people fishing at sunset on the Guaíba in Porto Alegre', credit: 'Cristine Denardi Huff', license: 'CC BY-SA 4.0', licenseHref: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:Porto_Alegre_por_Cristine_Huff_24.jpg' },
   { src: '/assets/2027/city-video-cepuc-poster.jpg', video: 'https://www.dropbox.com/scl/fi/ne85l5wrdiwbiuzljceza/Video-Comercial-CEPUC.mp4?rlkey=7luqjk3x4s8ajo0qsx8pvfqxp&raw=1', alt: 'Video presenting the PUCRS Events Center (CEPUC)' },
-  { src: '/assets/2027/city-1-pucrs-sign-palms.jpg', alt: 'PUCRS letters sign among palm trees on the PUCRS campus' },
-  { src: '/assets/2027/city-2-pucrs-campus-aerial.jpg', alt: 'Aerial view of the PUCRS campus in Porto Alegre' },
-  { src: '/assets/2027/city-3-pucrs-sign-garden.jpg', alt: 'PUCRS letters sign in a campus garden' },
 ];
 /* LOGOS: use uma string para manter o marcador de espaço reservado, ou um objeto
    { name, src, href } para exibir o logo. Arquivos em public/assets/2027/. */
@@ -37,7 +39,7 @@ const sponsorGroups = [
       <div class="city-intro-grid">
         <div class="city-carousel" data-carousel aria-label={`Photos of ${edition.city}`}>
           <div class="city-carousel__viewport">
-            {cityPhotos.map((photo, index) => <figure class={`city-carousel__slide ${index === 0 ? 'is-active' : ''}`} data-slide aria-hidden={index === 0 ? 'false' : 'true'}>{photo.video ? <video src={withBase(photo.video)} poster={withBase(photo.src)} aria-label={photo.alt} width="1600" height="1000" muted loop playsinline controls preload="metadata" style="display:block;width:100%;height:100%;object-fit:cover"></video> : <img src={withBase(photo.src)} alt={photo.alt} width="1600" height="1000" loading={index === 0 ? 'eager' : 'lazy'} />}</figure>)}
+            {cityPhotos.map((photo, index) => <figure class={`city-carousel__slide ${index === 0 ? 'is-active' : ''}`} data-slide aria-hidden={index === 0 ? 'false' : 'true'}>{photo.video ? <video src={withBase(photo.video)} poster={withBase(photo.src)} aria-label={photo.alt} width="1600" height="1000" muted loop playsinline controls preload="metadata" style="display:block;width:100%;height:100%;object-fit:cover"></video> : <img src={withBase(photo.src)} alt={photo.alt} width="1600" height="1000" loading={index === 0 ? 'eager' : 'lazy'} />}{photo.credit && <figcaption class="city-carousel__credit">Photo: <a href={photo.source} target="_blank" rel="noopener">{photo.credit}</a>, <a href={photo.licenseHref} target="_blank" rel="noopener license">{photo.license}</a>, cropped</figcaption>}</figure>)}
           </div>
           <div class="city-carousel__controls">
             <button class="carousel-button" type="button" data-prev aria-label="Previous photo">←</button>

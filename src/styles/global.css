@@ -153,6 +153,8 @@ main section { scroll-margin-top: 80px; }
 .city-carousel__slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .28s ease; pointer-events: none; }
 .city-carousel__slide.is-active { opacity: 1; pointer-events: auto; }
 .city-carousel__slide img { width: 100%; height: 100%; object-fit: cover; }
+.city-carousel__credit { position: absolute; right: 0; bottom: 0; padding: 4px 10px; border-top-left-radius: 8px; background: rgba(0, 0, 0, .55); color: #fff; font-size: .72rem; line-height: 1.4; }
+.city-carousel__credit a { color: inherit; text-decoration: underline; }
 .city-carousel__controls { min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 14px; }
 .carousel-button { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: #fff; cursor: pointer; }
 .carousel-dots { display: flex; gap: 7px; }
