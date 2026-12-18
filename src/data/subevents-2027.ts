@@ -81,31 +81,6 @@ export const subevents2027 = [
     contactEmail: 'event-email@example.org',
   },
   {
-    slug: 'kdmile',
-    acronym: 'KDMILE',
-    subtitle: '15th Symposium on Knowledge Discovery, Mining and Learning (KDMiLe)',
-    date: 'October 20–23, 2027',
-    location: 'PUCRS — Porto Alegre, RS', // Ideal: até 70 caracteres.
-    about: 'The Symposium on Knowledge Discovery, Mining and Learning (KDMiLe) aims at integrating researchers, practitioners, developers, students, and users to present their research results, discuss ideas, and exchange techniques, tools, and practical experiences related to the Data Mining and Machine Learning areas. KDMiLe originated from WAAMD (Workshop em Algoritmos e Aplicações de Mineração de Dados), held from 2005 to 2009 as a workshop of the Brazilian Symposium on Databases (SBBD). Since 2013, KDMiLe has been organized in conjunction with the Brazilian Conference on Intelligent Systems (BRACIS) or the Brazilian Symposium on Databases (SBBD). In 2027, in its fifteenth edition, KDMiLe will be held at PUCRS in Porto Alegre, Rio Grande do Sul, from October 20 to October 23, in conjunction with BRACIS.',
-    callForPapers: 'Replace with the official call text. Summarize scope, eligibility and the type of work expected before presenting detailed submission instructions.',
-    submission: 'Replace with format, page limit, language, anonymization rules, templates, submission platform and any mandatory author information.',
-    decisionProcess: 'Explain evaluation criteria, review stages, conflicts of interest, notification process and any rebuttal or presentation requirements.',
-    publication: 'Explain how selected works will be published, presented or recognized. Include proceedings/indexing information only when officially confirmed.',
-    topics: ['Topic 1','Topic 2','Topic 3','Topic 4','Topic 5','Topic 6','Topic 7','Topic 8','Topic 9','Topic 10'],
-    dates: [
-      { date: 'Month 00, 2027', title: 'Submission deadline', note: 'Timezone / AoE placeholder' },
-      { date: 'Month 00, 2027', title: 'Decision notification', note: 'Date placeholder' },
-      { date: 'Month 00, 2027', title: 'Camera-ready / final version', note: 'Date placeholder' },
-      { date: 'Month 00, 2027', title: 'Presentation at BRACIS', note: 'Room / time placeholder' },
-    ],
-    chairs: [
-      { name: 'Chair Name 1', institution: 'Institution / University' },
-      { name: 'Chair Name 2', institution: 'Institution / University' },
-      { name: 'Chair Name 3', institution: 'Institution / University' },
-    ],
-    contactEmail: 'event-email@example.org',
-  },
-  {
     slug: 'wesaac',
     acronym: 'WESAAC',
     subtitle: 'XXI Workshop-Escola sobre Agentes, Ambientes e Aplicações',
