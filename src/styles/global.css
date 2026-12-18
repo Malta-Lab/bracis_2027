@@ -48,6 +48,9 @@ button, select { font: inherit; }
 .global-nav__inner { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; flex-shrink: 0; text-decoration: none; }
 .brand-logo { display: block; width: auto; height: 44px; max-width: 180px; }
+.brand-group { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.brand--sbc { padding-left: 14px; border-left: 1px solid #3a3b3e; }
+.brand--sbc .brand-logo { height: 40px; }
 .brand-mark { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--dark); font-size: .72rem; font-weight: 900; }
 .global-links { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
 .global-links a { display: block; padding: 9px 13px; border-radius: 8px; text-decoration: none; color: #d8d9db; font-size: .92rem; }
@@ -300,6 +303,11 @@ main section { scroll-margin-top: 80px; }
 }
 
 @media (max-width: 600px) {
+  .global-nav__inner { gap: 12px; }
+  .brand-logo { height: 32px; }
+  .brand-group { gap: 8px; }
+  .brand--sbc { padding-left: 8px; }
+  .brand--sbc .brand-logo { height: 28px; }
   .container { width: min(calc(100% - 28px),var(--max)); }
   .year-picker label { display: none; }
   .edition-hero__title { margin: 0 0 18px; max-width: 690px; font-family: var(--font-display); font-size: clamp(1.6rem, 2.4vw, 2.35rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; text-transform: uppercase; }

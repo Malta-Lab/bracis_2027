@@ -27,6 +27,7 @@ const editions = [
     <header class="global-nav">
       <div class="container global-nav__inner">
         <!-- LOGO GERAL: substitua o marcador abaixo pelo SVG/PNG oficial da BRACIS. Recomendado: SVG horizontal, até 180×48 px. -->
+        <div class="brand-group">
         <a class="brand" href={withBase('/')} aria-label="BRACIS — home">
           <img
             src={withBase('/assets/logo-bracis-branca.svg')}
@@ -34,6 +35,16 @@ const editions = [
             class="brand-logo"
           />
         </a>
+        <a class="brand brand--sbc" href="https://www.sbc.org.br/" target="_blank" rel="noopener" aria-label="SBC — Sociedade Brasileira de Computação">
+          <img
+            src={withBase('/assets/2027/promotion-sbc.png')}
+            alt="SBC — Sociedade Brasileira de Computação"
+            class="brand-logo"
+            width="582"
+            height="772"
+          />
+        </a>
+        </div>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="global-menu">Menu</button>
         <nav id="global-menu" aria-label="BRACIS global navigation">
           <ul class="global-links">
