@@ -134,14 +134,14 @@ export const subevents2027Data = [
     contactEmail: 'event-email@example.org',
   },
   {
-    slug: 'wesaac',
-    acronym: 'WESAAC',
-    subtitle: 'XXI Workshop-Escola sobre Agentes, Ambientes e Aplicações',
+    slug: 'ctdiac',
+    acronym: 'CTDIAC',
+    subtitle: L('16th edition of the Thesis and Dissertation Contest in Artificial and Computational Intelligence', '16ª edição do Concurso de Teses e Dissertações em Inteligência Artificial e Computacional'),
     date: L('October 20–23, 2027', '20 a 23 de outubro de 2027'),
     location: L('PUCRS Events Center — Porto Alegre, RS', 'Centro de Eventos da PUCRS — Porto Alegre, RS'), // Ideal: até 70 caracteres.
     about: L(
-      'The Workshop-School on Agents, Environments, and Applications (WESAAC) is a long-standing national forum dedicated to the study, development, and application of autonomous agents and multi-agent systems. Its primary goal is to foster interaction between students and researchers at all career stages, promote the visibility of ongoing research, and strengthen collaboration among Brazilian research groups in the area. WESAAC combines the depth of a scientific workshop with the formative role of a school. The event features invited lectures by experienced researchers, technical sessions, and the presentation of Full Papers and Short Papers, fostering both mature research contributions and work in progress. By encouraging participation from undergraduate, M.Sc. and Ph.D. students, WESAAC prepares the next generation of researchers and disseminates innovative ideas, methodologies, and applications in agent-based systems. The XXI WESAAC will be held as part of the 37th Brazilian Conference on Intelligent Systems (BRACIS).',
-      'O Workshop-Escola sobre Agentes, Ambientes e Aplicações (WESAAC) é um fórum nacional de longa tradição dedicado ao estudo, ao desenvolvimento e à aplicação de agentes autônomos e sistemas multiagentes. Seu objetivo principal é promover a interação entre estudantes e pesquisadores em todos os estágios da carreira, dar visibilidade às pesquisas em andamento e fortalecer a colaboração entre os grupos de pesquisa brasileiros da área. O WESAAC combina a profundidade de um workshop científico com o papel formativo de uma escola. O evento conta com palestras convidadas de pesquisadores experientes, sessões técnicas e a apresentação de full papers e short papers, acolhendo tanto contribuições maduras quanto trabalhos em andamento. Ao incentivar a participação de estudantes de graduação, mestrado e doutorado, o WESAAC prepara a próxima geração de pesquisadores e dissemina ideias, metodologias e aplicações inovadoras em sistemas baseados em agentes. O XXI WESAAC será realizado como parte do BRACIS 2027 (37th Brazilian Conference on Intelligent Systems).',
+      'The 16th edition of the Thesis and Dissertation Contest in Artificial and Computational Intelligence (CTDIAC) is a satellite event of the 37th Brazilian Conference on Intelligent Systems (BRACIS 2027), which will take place from October 20 to 23, 2027, in Porto Alegre, Rio Grande do Sul, Brazil. As in previous editions, the event aims to recognize and award the best master\'s theses and doctoral dissertations in AI/CI defended at Brazilian universities.',
+      'A 16ª edição do Concurso de Teses e Dissertações em Inteligência Artificial e Computacional (CTDIAC) é um evento satélite do BRACIS 2027 (37th Brazilian Conference on Intelligent Systems), que ocorrerá de 20 a 23 de outubro de 2027 em Porto Alegre, Rio Grande do Sul. Como nas edições anteriores, o evento reconhece e premia as melhores dissertações de mestrado e teses de doutorado em IA/IC defendidas em universidades brasileiras.',
     ),
     callForPapers: L(
       'Replace with the official call text. Summarize scope, eligibility and the type of work expected before presenting detailed submission instructions.',
@@ -174,14 +174,14 @@ export const subevents2027Data = [
     contactEmail: 'event-email@example.org',
   },
   {
-    slug: 'ctdiac',
-    acronym: 'CTDIAC',
-    subtitle: L('16th edition of the Thesis and Dissertation Contest in Artificial and Computational Intelligence', '16ª edição do Concurso de Teses e Dissertações em Inteligência Artificial e Computacional'),
+    slug: 'wesaac',
+    acronym: 'WESAAC',
+    subtitle: 'XXI Workshop-Escola sobre Agentes, Ambientes e Aplicações',
     date: L('October 20–23, 2027', '20 a 23 de outubro de 2027'),
     location: L('PUCRS Events Center — Porto Alegre, RS', 'Centro de Eventos da PUCRS — Porto Alegre, RS'), // Ideal: até 70 caracteres.
     about: L(
-      'The 16th edition of the Thesis and Dissertation Contest in Artificial and Computational Intelligence (CTDIAC) is a satellite event of the 37th Brazilian Conference on Intelligent Systems (BRACIS 2027), which will take place from October 20 to 23, 2027, in Porto Alegre, Rio Grande do Sul, Brazil. As in previous editions, the event aims to recognize and award the best master\'s theses and doctoral dissertations in AI/CI defended at Brazilian universities.',
-      'A 16ª edição do Concurso de Teses e Dissertações em Inteligência Artificial e Computacional (CTDIAC) é um evento satélite do BRACIS 2027 (37th Brazilian Conference on Intelligent Systems), que ocorrerá de 20 a 23 de outubro de 2027 em Porto Alegre, Rio Grande do Sul. Como nas edições anteriores, o evento reconhece e premia as melhores dissertações de mestrado e teses de doutorado em IA/IC defendidas em universidades brasileiras.',
+      'The Workshop-School on Agents, Environments, and Applications (WESAAC) is a long-standing national forum dedicated to the study, development, and application of autonomous agents and multi-agent systems. Its primary goal is to foster interaction between students and researchers at all career stages, promote the visibility of ongoing research, and strengthen collaboration among Brazilian research groups in the area. WESAAC combines the depth of a scientific workshop with the formative role of a school. The event features invited lectures by experienced researchers, technical sessions, and the presentation of Full Papers and Short Papers, fostering both mature research contributions and work in progress. By encouraging participation from undergraduate, M.Sc. and Ph.D. students, WESAAC prepares the next generation of researchers and disseminates innovative ideas, methodologies, and applications in agent-based systems. The XXI WESAAC will be held as part of the 37th Brazilian Conference on Intelligent Systems (BRACIS).',
+      'O Workshop-Escola sobre Agentes, Ambientes e Aplicações (WESAAC) é um fórum nacional de longa tradição dedicado ao estudo, ao desenvolvimento e à aplicação de agentes autônomos e sistemas multiagentes. Seu objetivo principal é promover a interação entre estudantes e pesquisadores em todos os estágios da carreira, dar visibilidade às pesquisas em andamento e fortalecer a colaboração entre os grupos de pesquisa brasileiros da área. O WESAAC combina a profundidade de um workshop científico com o papel formativo de uma escola. O evento conta com palestras convidadas de pesquisadores experientes, sessões técnicas e a apresentação de full papers e short papers, acolhendo tanto contribuições maduras quanto trabalhos em andamento. Ao incentivar a participação de estudantes de graduação, mestrado e doutorado, o WESAAC prepara a próxima geração de pesquisadores e dissemina ideias, metodologias e aplicações inovadoras em sistemas baseados em agentes. O XXI WESAAC será realizado como parte do BRACIS 2027 (37th Brazilian Conference on Intelligent Systems).',
     ),
     callForPapers: L(
       'Replace with the official call text. Summarize scope, eligibility and the type of work expected before presenting detailed submission instructions.',
