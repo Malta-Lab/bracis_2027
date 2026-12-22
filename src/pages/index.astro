@@ -44,7 +44,7 @@ const editions = [
       <div class="container">
         <div class="section__heading"><h2>{t('Editions', 'Edições')}</h2><p>{t('Each new edition can live inside the same BRACIS domain, using a consistent information architecture while retaining its own visual identity.', 'Cada nova edição pode ficar no mesmo domínio do BRACIS, com uma arquitetura de informação consistente e identidade visual própria.')}</p></div>
         <div class="grid grid--2">
-          {editions.map((edition) => <article class="card archive-card"><div><div class="archive-card__year">{edition.year}</div><div class="archive-card__location"><Icon name="pin" size={17}/>{edition.status} · {edition.city}</div></div><div class="archive-card__links"><a class="btn btn--primary" href={link(edition.href)} target={edition.external ? '_blank' : undefined} rel={edition.external ? 'noopener' : undefined}>{t('Open edition', 'Abrir edição')}{edition.external ? ' ↗' : ''}</a></div></article>)}
+          {editions.map((edition) => <article class="card archive-card"><div><div class="archive-card__year">{edition.year}</div><div class="archive-card__location"><Icon name="pin" size={17}/>{edition.status} · {edition.city}</div></div><div class="archive-card__links"><a class="btn btn--primary" href={link(edition.href)} target={edition.external ? '_blank' : undefined} rel={edition.external ? 'noopener' : undefined}>{t('Open edition', 'Ver a edição')}{edition.external ? ' ↗' : ''}</a></div></article>)}
         </div>
       </div>
     </section>

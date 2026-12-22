@@ -463,7 +463,7 @@ export const copy = {
     tradition: {
       kicker: 'Tradição',
       title: 'BRACIS e SBBD são eventos tradicionais da SBC',
-      bracis: { title: 'BRACIS, 37ª edição', text: 'A Brazilian Conference on Intelligent Systems é o maior evento de Inteligência Artificial do Brasil. É promovida pela Sociedade Brasileira de Computação e reúne pesquisadores, estudantes e profissionais de IA e Inteligência Computacional de todo o país.' },
+      bracis: { title: 'BRACIS, 37ª edição', text: 'O Brazilian Conference on Intelligent Systems é o maior evento de Inteligência Artificial do Brasil. É promovido pela Sociedade Brasileira de Computação e reúne pesquisadores, estudantes e profissionais de IA e Inteligência Computacional de todo o país.' },
       sbbd: { title: 'SBBD, 42ª edição', text: 'O Simpósio Brasileiro de Banco de Dados é realizado todos os anos desde 1986 e é o maior evento de banco de dados e ciência de dados do Brasil. É promovido pela Comissão Especial de Bancos de Dados da SBC.' },
       together: 'Bancos de dados, ciência de dados e IA convergem na pesquisa e na indústria. A edição conjunta coloca as duas comunidades no mesmo espaço, com programação técnica, estandes, coffee e sessões de pôsteres compartilhando a mesma área de convivência.',
     },

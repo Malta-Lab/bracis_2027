@@ -54,7 +54,7 @@ const event = getSubevents2027(lang).find((item) => item.slug === Astro.params.s
 
   <section class="section">
     <div class="container">
-      <div class="section__heading"><h2>{t('Topics of Interest', 'Tópicos de interesse')}</h2><p>{t('Add, remove or reorder topics according to the sub-event scope.', 'Acrescente, remova ou reordene os tópicos conforme o escopo do sub-evento.')}</p></div>
+      <div class="section__heading"><h2>{t('Topics of Interest', 'Tópicos de interesse')}</h2><p>{t('Add, remove or reorder topics according to the sub-event scope.', 'Acrescente, remova ou reordene os tópicos conforme o escopo do subevento.')}</p></div>
       <!-- TOPICS: mantenha rótulos curtos. Ícones foram removidos de propósito para evitar ruído visual repetitivo. -->
       <div class="topic-list">{event.topics.map((topic) => <span class="topic">{topic}</span>)}</div>
     </div>
@@ -78,7 +78,7 @@ const event = getSubevents2027(lang).find((item) => item.slug === Astro.params.s
 
   <section class="section">
     <div class="container">
-      <div class="section__heading"><h2>{t('Publication - Selected Works', 'Publicação - Trabalhos selecionados')}</h2></div>
+      <div class="section__heading"><h2>{t('Publication - Selected Works', 'Publicação dos trabalhos selecionados')}</h2></div>
       <div class="prose"><p>{event.publication}</p></div>
     </div>
   </section>
@@ -103,7 +103,7 @@ const event = getSubevents2027(lang).find((item) => item.slug === Astro.params.s
   <section class="section section--alt">
     <div class="container">
       <div class="section__heading"><h2>{t('Contact Information', 'Contato')}</h2></div>
-      <div class="contact-panel"><span class="card-icon"><Icon name="mail" /></span><div><h3>{t('Email', 'E-mail')}</h3><p>{t('Questions about this sub-event should be sent to', 'Dúvidas sobre este sub-evento devem ser enviadas para')} <a class="text-link text-link--inline" href={`mailto:${event.contactEmail}`}>{event.contactEmail}</a>.</p></div></div>
+      <div class="contact-panel"><span class="card-icon"><Icon name="mail" /></span><div><h3>{t('Email', 'E-mail')}</h3><p>{t('Questions about this sub-event should be sent to', 'Dúvidas sobre este subevento devem ser enviadas para')} <a class="text-link text-link--inline" href={`mailto:${event.contactEmail}`}>{event.contactEmail}</a>.</p></div></div>
     </div>
   </section>
 </EditionLayout>

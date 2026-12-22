@@ -81,7 +81,7 @@ const edition2027Data = {
         { label: L('Challenge', 'Desafio'), description: L('Competition, rules and timeline', 'Competição, regras e cronograma'), href: '/2027/program/challenge/' },
       ],
     },
-    { key: 'attending', label: L('Attending', 'Viagem e local'), icon: 'pin', href: '/2027/attending/' },
+    { key: 'attending', label: L('Attending', 'Local e viagem'), icon: 'pin', href: '/2027/attending/' },
     { key: 'organization', label: L('Organization', 'Organização'), icon: 'users', href: '/2027/organization/' },
   ],
 };

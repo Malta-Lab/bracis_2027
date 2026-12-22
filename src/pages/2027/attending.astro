@@ -25,12 +25,12 @@ const hospitals = [
   { title: 'Hospital de Pronto Socorro (HPS)', text: t('Largo Teodoro Herzl, Bom Fim · approx. 6 km from PUCRS · Public 24-hour emergency hospital, reference for trauma.', 'Largo Teodoro Herzl, Bom Fim · a cerca de 6 km da PUCRS · Hospital público de emergência 24 horas, referência em trauma.'), href: 'https://www.google.com/maps/search/?api=1&query=Hospital+de+Pronto+Socorro%2C+Largo+Teodoro+Herzl%2C+Porto+Alegre' },
 ];
 ---
-<EditionLayout edition={edition} lang={lang} activePage="attending" title={t('Attending', 'Viagem e local')}>
+<EditionLayout edition={edition} lang={lang} activePage="attending" title={t('Attending', 'Local e viagem')}>
   <!-- HIERARQUIA PADRÃO: um único H1 por página; H2 para seções; H3 para cards. -->
   <section class="page-intro section">
     <div class="container">
       <p class="section-kicker">{t('Plan your trip', 'Planeje sua viagem')}</p>
-      <h1>{t('Attending', 'Viagem e local')}</h1>
+      <h1>{t('Attending', 'Local e viagem')}</h1>
       <p class="lead">{t(`Practical information for arriving in ${edition.city}, reaching the conference venue, finding accommodation, dining nearby and accessing emergency services.`, `Informações práticas para chegar a ${edition.city}, ir até o local da conferência, encontrar hospedagem e alimentação por perto e acessar serviços de emergência.`)}</p>
     </div>
   </section>
@@ -88,7 +88,7 @@ const hospitals = [
   <section class="section">
     <div class="container">
       <div class="section__heading">
-        <h2>{t('Leaving the Venue', 'Como sair do local')}</h2>
+        <h2>{t('Leaving the Venue', 'Como voltar do evento')}</h2>
         <p>{t('After the evening sessions, the main entrance on Avenida Ipiranga is the most convenient place to catch a ride or a bus.', 'Depois das sessões da noite, a entrada principal na Avenida Ipiranga é o ponto mais conveniente para pedir um carro ou pegar um ônibus.')}</p>
       </div>
       <div class="grid grid--2">
