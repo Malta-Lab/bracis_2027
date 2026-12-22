@@ -121,6 +121,8 @@ button, select { font: inherit; }
 main section { scroll-margin-top: 80px; }
 .section { padding-block: 68px; }
 .section--alt { background: var(--surface-alt); }
+.joint-section { padding-bottom: 0; }
+.joint-section .prose p:last-child { margin-bottom: 0; }
 
 /* HIERARQUIA DE CONTEÚDO
    H1 = página; H2 = seção; H3 = card/subseção. */

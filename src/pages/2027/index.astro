@@ -41,6 +41,23 @@ const sponsorGroups = [
 ];
 ---
 <EditionLayout edition={edition} lang={lang} activePage="home">
+  <!-- EDIÇÃO CONJUNTA: texto comum aos sites do BRACIS e do SBBD (cada site cita primeiro o próprio evento).
+       Ao alterar, atualize os dois repositórios e os dois idiomas. -->
+  <section class="section joint-section">
+    <div class="container">
+      <div class="section__heading section__heading--wide"><p class="section-kicker">{t('Joint edition', 'Edição conjunta')}</p><h2>{t('BRACIS and SBBD together in 2027', 'BRACIS e SBBD juntos em 2027')}</h2></div>
+      <div class="prose">
+        {lang === 'pt' ? (<Fragment>
+        <p>Em 2027, a Brazilian Conference on Intelligent Systems (BRACIS) e o Simpósio Brasileiro de Banco de Dados (SBBD) serão realizados conjuntamente. Promovidos pela Sociedade Brasileira de Computação (SBC), o BRACIS é o principal fórum científico da América Latina em Inteligência Artificial e Inteligência Computacional, enquanto o SBBD é o maior evento de Big Data e Ciência de Dados da América Latina.</p>
+        <p>Com uma expectativa de 1.400 participantes, entre pesquisadores, estudantes de graduação e pós-graduação e profissionais da indústria, os eventos oferecem uma rica programação científica e tecnológica, potencializando a sinergia entre Inteligência Artificial e Dados e promovendo a troca de conhecimentos, novas colaborações e oportunidades de inovação.</p>
+        </Fragment>) : (<Fragment>
+        <p>In 2027, the Brazilian Conference on Intelligent Systems (BRACIS) and the Brazilian Symposium on Databases (SBBD) will be held jointly. Both are promoted by the Brazilian Computer Society (SBC): BRACIS is Latin America's leading scientific forum on Artificial Intelligence and Computational Intelligence, and SBBD is the largest Big Data and Data Science event in Latin America.</p>
+        <p>With an expected 1,400 participants, including researchers, undergraduate and graduate students, and industry professionals, the events offer a rich scientific and technological program, strengthening the synergy between Artificial Intelligence and Data and fostering knowledge exchange, new collaborations, and opportunities for innovation.</p>
+        </Fragment>)}
+      </div>
+    </div>
+  </section>
+
   <section class="section city-section">
     <div class="container">
       <div class="section__heading section__heading--wide"><p class="section-kicker">{t('Host city', 'Cidade-sede')}</p><h2>{t(`Welcome to ${edition.city}`, `Boas-vindas a ${edition.city}`)}</h2></div>
