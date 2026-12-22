@@ -59,7 +59,7 @@ const currentPath = Astro.url.pathname;
             {edition.nav.map((item) => (
               <li class={item.children ? 'edition-links__dropdown' : ''}>
                 {item.children ? (
-                  <details class="nav-dropdown" open={activePage === item.key}>
+                  <details class="nav-dropdown">
                     <summary class={activePage === item.key ? 'is-active' : ''}>
                       <span>{item.label}</span>
                       <Icon name="chevron" size={15} class="nav-dropdown__chevron" />
@@ -98,14 +98,32 @@ const currentPath = Astro.url.pathname;
   <main id="content" style={`--edition-accent:${edition.accentColor};`}><slot /></main>
 
   <script is:inline>
-    // Close one edition dropdown when another is opened, keeping the navigation compact.
-    document.querySelectorAll('.edition-nav details').forEach((details) => {
+    // Edition dropdowns: only one stays open, and each closes after a choice, an outside click or Escape.
+    const editionDropdowns = document.querySelectorAll('.edition-nav details');
+    const closeEditionDropdowns = (except) => {
+      editionDropdowns.forEach((details) => {
+        if (details !== except) details.removeAttribute('open');
+      });
+    };
+    editionDropdowns.forEach((details) => {
       details.addEventListener('toggle', () => {
-        if (!details.open) return;
-        document.querySelectorAll('.edition-nav details[open]').forEach((other) => {
-          if (other !== details) other.removeAttribute('open');
-        });
+        if (details.open) closeEditionDropdowns(details);
+      });
+      details.querySelectorAll('.nav-dropdown__panel a').forEach((anchor) => {
+        anchor.addEventListener('click', () => details.removeAttribute('open'));
       });
     });
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.edition-nav details')) closeEditionDropdowns();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const openDropdown = document.querySelector('.edition-nav details[open]');
+      if (!openDropdown) return;
+      openDropdown.removeAttribute('open');
+      openDropdown.querySelector('summary').focus();
+    });
+    // A page restored from the back/forward cache comes back with the menu closed.
+    window.addEventListener('pageshow', () => closeEditionDropdowns());
   </script>
 </GlobalLayout>
