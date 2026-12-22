@@ -3,6 +3,7 @@ import EditionLayout from '../../layouts/EditionLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { getEdition2027 } from '../../data/edition-2027';
 import { asLang, translator } from '../../i18n';
+import { withBase } from '../../utils/paths';
 /* IDIOMA: esta página também gera /2027/pt/organization/ (src/pages/2027/pt/organization.astro).
    Textos: t('English', 'Português'). Nomes de comitês e cargos ficam em inglês nos dois idiomas. */
 const lang = asLang(Astro.props.lang);
@@ -10,10 +11,11 @@ const t = translator(lang);
 const edition = getEdition2027(lang);
 const placeholderInstitution = t('Institution / University', 'Instituição / Universidade');
 const placeholderName = (n: number) => t(`Organizer Name ${n}`, `Nome do organizador ${n}`);
-const organizers = [
+/* FOTO: arquivo em public/assets/2027/organizers/ e campo `photo` na pessoa. Sem `photo`, o cartão mostra o placeholder. */
+const organizers: { name: string; role: string; institution: string; photo?: string }[] = [
   { name: 'Rodrigo C. Barros', role: 'General Chair', institution: 'PUCRS' },
-  { name: 'Mariana Recamonde-Mendoza', role: 'General Chair', institution: 'UFRGS' },
-  { name: 'Lucas S. Kupssinskü', role: 'General Chair', institution: 'PUCRS' },
+  { name: 'Mariana Recamonde-Mendoza', role: 'General Chair', institution: 'UFRGS', photo: '/assets/2027/organizers/mariana-recamonde-mendoza.jpg' },
+  { name: 'Lucas S. Kupssinskü', role: 'General Chair', institution: 'PUCRS', photo: '/assets/2027/organizers/lucas-kupssinsku.jpg' },
   { name: placeholderName(3), role: 'Program Chair', institution: placeholderInstitution },
   { name: placeholderName(4), role: 'Program Chair', institution: placeholderInstitution },
   { name: placeholderName(5), role: 'Local Organization Chair', institution: placeholderInstitution },
@@ -27,7 +29,7 @@ const organizers = [
 
   <section class="section section--alt"><div class="container"><div class="section__heading"><h2>Organizing Committee</h2><p>{t('Use the same crop, lighting and background treatment for all portraits whenever possible.', 'Use o mesmo enquadramento, a mesma iluminação e o mesmo tratamento de fundo em todos os retratos, sempre que possível.')}</p></div>
     <!-- FOTOS DOS ORGANIZADORES: 600×600 px, JPG/WebP, idealmente ≤180 KB. -->
-    <div class="people-grid people-grid--4">{organizers.map((person)=><article class="person-card"><div class="person-card__photo" aria-label={t('Photo placeholder', 'Espaço reservado para foto')}><span>{t('PHOTO', 'FOTO')}<br/>600×600</span></div><div class="person-card__body"><span class="person-card__role">{person.role}</span><h3>{person.name}</h3><p>{person.institution}</p></div></article>)}</div>
+    <div class="people-grid people-grid--4">{organizers.map((person)=><article class="person-card">{person.photo ? <img class="person-card__photo person-card__photo--image" src={withBase(person.photo)} alt={person.name} width="600" height="600" loading="lazy" decoding="async" /> : <div class="person-card__photo" aria-label={t('Photo placeholder', 'Espaço reservado para foto')}><span>{t('PHOTO', 'FOTO')}<br/>600×600</span></div>}<div class="person-card__body"><span class="person-card__role">{person.role}</span><h3>{person.name}</h3><p>{person.institution}</p></div></article>)}</div>
   </div></section>
 
   <section class="section"><div class="container"><div class="section__heading"><h2>Program Committee</h2><p>{t('For long committees, use an alphabetical text list instead of a portrait card for every member.', 'Para comitês longos, use uma lista de nomes em ordem alfabética em vez de um cartão com retrato para cada membro.')}</p></div><div class="name-columns">{Array.from({length:18},(_,i)=><span>{t(`Member ${i+1} — Institution`, `Membro ${i+1} — Instituição`)}</span>)}</div></div></section>
