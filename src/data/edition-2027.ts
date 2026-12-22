@@ -78,7 +78,6 @@ const edition2027Data = {
       children: [
         { label: L('General Schedule', 'Programação geral'), description: L('Conference-wide schedule by day', 'Programação da conferência, dia a dia'), href: '/2027/program/general-schedule/' },
         { label: L('Speakers', 'Palestrantes'), description: L('Keynote and invited speakers', 'Keynotes e palestrantes convidados'), href: '/2027/program/speakers/' },
-        { label: L('Challenge', 'Desafio'), description: L('Competition, rules and timeline', 'Competição, regras e cronograma'), href: '/2027/program/challenge/' },
       ],
     },
     { key: 'attending', label: L('Attending', 'Local e viagem'), icon: 'pin', href: '/2027/attending/' },
