@@ -18,6 +18,13 @@ const edition2027Data = {
   dates: L('October 20–23, 2027', '20 a 23 de outubro de 2027'),
   venue: L('PUCRS Events Center', 'Centro de Eventos da PUCRS'),
 
+  /* EVENTO CO-LOCALIZADO — link usado na home (seção "Edição conjunta") e na página Attending.
+     O site do SBBD tem o português na raiz da edição e o inglês em /en/. */
+  colocated: {
+    name: 'SBBD 2027',
+    href: L('https://sbbd.org.br/2027/en/', 'https://sbbd.org.br/2027/'),
+  },
+
   /* VENUE — usado na página Attending.
      Troque endereço, texto, foto e mapa a cada edição.
      Mapa: o formato q=...&output=embed do Google Maps dispensa API key para este uso simples. */
